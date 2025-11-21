@@ -17,12 +17,13 @@ interface ISignupFormProp {
 
 export const useAuthForm = () => {
     
+    const [ rememberMe, setRememberMe] = useState(false)
     const appDispatch = useAppDispatch();
 
   const initialLoginValue: ILoginFormProp = {
     email: "",
     password: "",
-    rememberMe: false,
+    rememberMe: rememberMe,
   };
 
   const initialSignupValue: ISignupFormProp = {
@@ -80,6 +81,7 @@ export const useAuthForm = () => {
     initialLoginValue,
     updateLoginFormData,
     handleLoginSubmit,
+    setRememberMe,
 
     // signup
     signupFormData,

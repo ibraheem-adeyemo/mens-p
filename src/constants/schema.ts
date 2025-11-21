@@ -11,9 +11,7 @@ export const LOGIN_SCHEMA = Yup.object().shape({
 
 // FORGOT PASSWORD SCHEMAS
 export const FORGOT_PASSWORD_SCHEMA = Yup.object().shape({
-  accountNumber: Yup.string()
-    .matches(/^\d{10}$/, 'Account number must be exactly 10 digits')
-    .required('Account number is required'),
+  email: Yup.string().email("Invalid email").required("Email is required"),
 });
 
 export const RESET_PASSWORD_SCHEMA = Yup.object().shape({

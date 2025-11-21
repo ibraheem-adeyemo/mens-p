@@ -11,6 +11,11 @@ export type CustomLabelProps = {
   hasRequiredStar?: boolean;
 };
 
+export type SpecialBorderProps = {
+  fieldHasBorder?: boolean;
+  borderStyling?: string;
+};
+
 export type InputProps = React.DetailedHTMLProps<
   React.InputHTMLAttributes<HTMLInputElement>,
   HTMLInputElement

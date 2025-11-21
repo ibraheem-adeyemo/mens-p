@@ -1,15 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import { Form, Formik } from "formik";
 import TextField from "@/components/forms/text-field";
 import Button from "@/components/forms/custom-button";
 import { useAuthForm } from "@/components/hooks/useAuthForm";
 import { LOGIN_SCHEMA } from "@/constants/schema";
+import CheckBox from "../custom-checkbox";
+import { BsEyeSlash } from "react-icons/bs";
+import { SlEye } from "react-icons/sl";
+import Link from "next/link";
 
 export const LoginForm = () => {
-  const { initialLoginValue, handleLoginSubmit, updateLoginFormData } =
+  const [textType, setTextType] = useState<"password" | "text">("password");
+  const { initialLoginValue, handleLoginSubmit, updateLoginFormData, setRememberMe } =
     useAuthForm();
   return (
-    <div className="w-full md:w-[70%]">
+    <div className="w-full">
       <div className="w-full">
         <Formik
           enableReinitialize
@@ -30,14 +35,13 @@ export const LoginForm = () => {
             isValid,
           }) => (
             <Form>
-              <TextField
+             <div className="flex flex-col gap-[24px] mb-[8px]">
+                 <TextField
                 id="email"
                 name="email"
-                label="Email"
+                label="Email Address"
                 placeholder="Enter a valid email"
                 value={values.email}
-                fieldHasBorder
-                className="bg-transparent border"
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   handleChange(e);
                   updateLoginFormData("email", e.target.value);
@@ -55,14 +59,19 @@ export const LoginForm = () => {
                 name="password"
                 label="Password"
                 placeholder="Kindly enter you password"
-                type="password"
+                type={textType}
                 value={values.password}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   handleChange(e);
                   updateLoginFormData("password", e.target.value);
                 }}
-                fieldHasBorder
-                className="bg-transparent border border-[var(--neutral-border)]"
+                postAppend={
+                  textType === "text" ? (
+                    <SlEye onClick={() => setTextType("password")} />
+                  ) : (
+                    <BsEyeSlash onClick={() => setTextType("text")} />
+                  )
+                }
                 onBlur={handleBlur}
                 error={touched.passwprd && Boolean(errors.password)}
                 messageType={{
@@ -70,23 +79,14 @@ export const LoginForm = () => {
                   message: touched.password && errors.password,
                 }}
               />
-
-              {/* Remember Me */}
-              <div className="flex items-center mb-4">
-                <input
-                  id="rememberMe"
-                  name="rememberMe"
-                  type="checkbox"
-                  checked={values.rememberMe}
-                  onChange={(e) => {
-                    handleChange(e);
-                    updateLoginFormData("rememberMe", e.target.checked);
-                  }}
-                  className="mr-2"
-                />
-                <label>Remember Me</label>
+             </div>
+                {/* Remember Me */}
+              <div className="flex justify-between">
+                <CheckBox label="Remember Me" checked={values.rememberMe} onChange={() => {
+                    setRememberMe(!values.rememberMe);
+                  }} />
+                  <Link href="/auth/forgotPassword" className="text-button-primary-fill-active font-bold">Fogot Password?</Link>
               </div>
-
               <Button text="Log In" className="mt-10" />
             </Form>
           )}

@@ -1,8 +1,13 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import { LoginIcon } from "@/assets/icons/authIcons";
+import { useTheme } from "next-themes";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+
+    const { theme } = useTheme()
 
     const LoginText = () => {
         return (
@@ -16,7 +21,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         )
     }
   return (
-    <div className="flex w-full min-h-screen">
+    <div className="flex flex-col md:flex-row w-full min-h-screen">
       
       {/* LEFT SIDE IMAGE (30% width on large screens, 100% on mobile) */}
       <div className="relative w-full md:w-[45%] lg:w-[40%] h-full flex items-center">
@@ -34,9 +39,37 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
       {/* RIGHT SIDE CONTENT */}
-      <div className="flex-1 flex items-center justify-center px-6 py-10">
-        {children}
-      </div>
+      {/* <div className="w-full md:w-[55%] lg:w-[60%] h-full flex justify-center absolute md:relative">
+        <div className="w-[50%] h-[470px] flex flex-col mt-[128px] bg-white px-4 py-2">
+            <div className="mb-[40px]">
+                <Image
+                  src={theme == "dark" ? "/brand/interswitch-logo-dark.svg" : "/brand/interswitch-logo.svg"}
+                  alt="Interswitch logo"
+                  width={200}
+                  height={40}
+                   />
+            </div>
+            {children}
+        </div>
+      </div> */}
+      <div className="w-full md:w-[55%] lg:w-[60%] min-h-screen flex justify-center items-center">
+  <div className="w-full max-w-[50%] bg-white/10 backdrop-blur-sm rounded-lg">
+    <div className="mb-8">
+      <Image
+        src={
+          theme === "dark"
+            ? "/brand/interswitch-logo-dark.svg"
+            : "/brand/interswitch-logo.svg"
+        }
+        alt="Interswitch logo"
+        width={200}
+        height={40}
+      />
+    </div>
+
+    {children}
+  </div>
+</div>
     </div>
   );
 }
