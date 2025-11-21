@@ -8,6 +8,7 @@ import CheckBox from "../custom-checkbox";
 import { BsEyeSlash } from "react-icons/bs";
 import { SlEye } from "react-icons/sl";
 import Link from "next/link";
+import { EyeClosed, EyeOpend } from "@/assets/icons/authIcons";
 
 export const LoginForm = () => {
   const [textType, setTextType] = useState<"password" | "text">("password");
@@ -67,9 +68,9 @@ export const LoginForm = () => {
                 }}
                 postAppend={
                   textType === "text" ? (
-                    <SlEye onClick={() => setTextType("password")} />
+                    <EyeOpend onClick={() => setTextType("password")} />
                   ) : (
-                    <BsEyeSlash onClick={() => setTextType("text")} />
+                    <EyeClosed onClick={() => setTextType("text")} />
                   )
                 }
                 onBlur={handleBlur}

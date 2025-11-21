@@ -8,6 +8,7 @@ import { RESET_PASSWORD_SCHEMA } from "@/constants/schema";
 import { SlEye } from "react-icons/sl";
 import { BsEyeSlash } from "react-icons/bs";
 import PasswordRules, { validatePassword } from "@/components/ui/PasswordRules";
+import { EyeOpend, EyeClosed } from "@/assets/icons/authIcons";
 
 export const ResetPasswordForm = () => {
   const [showPassword, setShowPassword] = useState<"password" | "text">("password");
@@ -55,12 +56,12 @@ export const ResetPasswordForm = () => {
                 onBlur={handleBlur}
                 postAppend={
                   showPassword === "text" ? (
-                    <SlEye onClick={() => setShowPassword("password")} />
+                    <EyeOpend onClick={() => setShowPassword("password")} />
                   ) : (
-                    <BsEyeSlash onClick={() => setShowPassword("text")} />
+                    <EyeClosed onClick={() => setShowPassword("text")} />
                   )
                 }
-                error={touched.password && Boolean(errors.password)}
+                errors={touched.password && Boolean(errors.password)}
                 messageType={{
                   type: errors,
                   message: touched.password && errors.password,
@@ -79,12 +80,12 @@ export const ResetPasswordForm = () => {
                 onBlur={handleBlur}
                 postAppend={
                   showConfirmPassword === "text" ? (
-                    <SlEye onClick={() => setShowConfirmPassword("password")} />
+                    <EyeOpend onClick={() => setShowConfirmPassword("password")} />
                   ) : (
-                    <BsEyeSlash onClick={() => setShowConfirmPassword("text")} />
+                    <EyeClosed onClick={() => setShowConfirmPassword("text")} />
                   )
                 }
-                error={touched.confirmPassword && Boolean(errors.confirmPassword)}
+                errors={touched.confirmPassword && Boolean(errors.confirmPassword)}
                 messageType={{
                   type: errors,
                   message: touched.confirmPassword && errors.confirmPassword,
