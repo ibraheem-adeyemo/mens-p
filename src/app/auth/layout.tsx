@@ -38,20 +38,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
         </div>
 
-      {/* RIGHT SIDE CONTENT */}
-      {/* <div className="w-full md:w-[55%] lg:w-[60%] h-full flex justify-center absolute md:relative">
-        <div className="w-[50%] h-[470px] flex flex-col mt-[128px] bg-white px-4 py-2">
-            <div className="mb-[40px]">
-                <Image
-                  src={theme == "dark" ? "/brand/interswitch-logo-dark.svg" : "/brand/interswitch-logo.svg"}
-                  alt="Interswitch logo"
-                  width={200}
-                  height={40}
-                   />
-            </div>
-            {children}
-        </div>
-      </div> */}
       <div className="w-full md:w-[55%] lg:w-[60%] min-h-screen flex justify-center items-center">
   <div className="w-full max-w-[50%] bg-white/10 backdrop-blur-sm rounded-lg">
     <div className="mb-8">
