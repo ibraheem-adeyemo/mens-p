@@ -4,8 +4,12 @@ import React from "react";
 import Image from "next/image";
 import { LoginIcon } from "@/assets/icons/authIcons";
 import { useTheme } from "next-themes";
+import { BackIcon } from "@/assets/icons/dashboardIcons";
+import { useRouter } from "next/router";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+
+    // const route = useRouter();
 
     const { theme } = useTheme()
 
@@ -40,6 +44,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <div className="w-full md:w-[55%] lg:w-[60%] min-h-screen flex justify-center items-center">
   <div className="w-full max-w-[50%] bg-white/10 backdrop-blur-sm rounded-lg">
+    <div>
+        <BackIcon />    
+    </div>    
     <div className="mb-8">
       <Image
         src={

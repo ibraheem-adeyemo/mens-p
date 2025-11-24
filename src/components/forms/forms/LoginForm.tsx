@@ -86,7 +86,7 @@ export const LoginForm = () => {
                 <CheckBox label="Remember Me" checked={values.rememberMe} onChange={() => {
                     setRememberMe(!values.rememberMe);
                   }} />
-                  <Link href="/auth/forgotPassword" className="text-button-primary-fill-active font-bold">Fogot Password?</Link>
+                  <Link href="/auth/forgot-password" className="text-button-primary-fill-active font-bold">Fogot Password?</Link>
               </div>
               <Button text="Log In" className="mt-10" />
             </Form>
