@@ -1,23 +1,22 @@
 export interface Requests {
   id?: number;
-    requestId?: string;
-    initiatedBy?: string;
-    initiatedAt?: string;
-    status?: string;
-    approvedBy?: string | null;
-    approvedAt?: string | null;
-    rejectionReason?: string | null;
-    action?: string; 
+  requestId?: string;
+  initiatedBy?: string;
+  initiatedAt?: string;
+  status?: string;
+  approvedBy?: string | null;
+  approvedAt?: string | null;
+  rejectionReason?: string | null;
+  action?: string;
 }
 
 export interface ApiResponse {
   data?: {
     responseCode?: number;
     responseMessage?: string;
-  }
+  };
   [key: string]: unknown;
 }
-
 
 export interface ErrorInResponse {
   responseCode: number;
@@ -30,5 +29,5 @@ export interface ErrorInResponse {
       field: string;
       message: string;
     }[];
-  }
+  };
 }

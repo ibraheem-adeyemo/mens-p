@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useAppDispatch } from "./reduxHooks";
 
 interface ILoginFormProp {
   email: string;
@@ -16,9 +15,7 @@ interface ISignupFormProp {
 }
 
 export const useAuthForm = () => {
-    
-    const [ rememberMe, setRememberMe] = useState(false)
-    const appDispatch = useAppDispatch();
+  const [rememberMe, setRememberMe] = useState(false);
 
   const initialLoginValue: ILoginFormProp = {
     email: "",
@@ -34,14 +31,13 @@ export const useAuthForm = () => {
     confirmPassword: "",
   };
 
-  
   const [loginFormData, setLoginFormData] =
     useState<ILoginFormProp>(initialLoginValue);
 
   const [signupFormData, setSignupFormData] =
     useState<ISignupFormProp>(initialSignupValue);
 
-  const updateLoginFormData = (field: keyof ILoginFormProp, value: any) => {
+  const updateLoginFormData = (field: keyof ILoginFormProp, value: string) => {
     setLoginFormData((prev) => ({
       ...prev,
       [field]: value,
@@ -50,7 +46,7 @@ export const useAuthForm = () => {
 
   const updateSignupFormData = (
     field: keyof ISignupFormProp,
-    value: any
+    value: string,
   ) => {
     setSignupFormData((prev) => ({
       ...prev,

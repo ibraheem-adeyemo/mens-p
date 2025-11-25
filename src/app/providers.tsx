@@ -12,9 +12,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
-      <Provider store={store}>
-          {children}
-      </Provider>
+      <Provider store={store}>{children}</Provider>
     </ThemeProvider>
   );
 }

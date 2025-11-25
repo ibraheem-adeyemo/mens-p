@@ -20,7 +20,7 @@ export interface Role {
 
 export interface FormValues {
   searchKey: string;
-  status: 'active' | 'inactive' | undefined;
+  status: "active" | "inactive" | undefined;
 }
 
 export interface FilterRolesProps {
@@ -44,7 +44,7 @@ export interface TransactionTableProps {
   terminalId: string;
   country: string;
   channel: string;
-  status: 'Successful' | 'Failed';
+  status: "Successful" | "Failed";
 }
 
 export interface Transaction {

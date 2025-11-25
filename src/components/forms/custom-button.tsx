@@ -12,7 +12,7 @@ const Button = ({
   return (
     <button
       data-testid="custom-button"
-      className={`bg-button-primary-fill-enabled text-button-primary-label-all w-full ${disabled ? 'cursor-default' : 'cursor-pointer'} rounded px-8 py-4 ${className} ${disabled ? "opacity-50" : ""}`}
+      className={`bg-button-primary-fill-enabled text-button-primary-label-all w-full ${disabled ? "cursor-default" : "cursor-pointer"} rounded px-8 py-4 ${className} ${disabled ? "opacity-50" : ""}`}
       disabled={disabled ?? isLoading}
       {...buttonProps}
     >

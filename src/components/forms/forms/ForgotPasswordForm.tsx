@@ -4,13 +4,12 @@ import React from "react";
 import { Formik, Form } from "formik";
 import TextField from "@/components/forms/text-field";
 import Button from "@/components/forms/custom-button";
-import Link from "next/link";
 import { FORGOT_PASSWORD_SCHEMA } from "@/constants/schema";
 
 export const ForgotPasswordForm = () => {
   const initialValues = { email: "" };
 
-  const handleSubmit = (values: any) => {
+  const handleSubmit = (values: Record<string, unknown>) => {
     console.log("Send reset link to:", values.email);
     // TODO: call API
   };

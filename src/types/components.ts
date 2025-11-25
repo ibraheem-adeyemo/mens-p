@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode } from "react";
 
 export type CustomLabelProps = {
   error?: string;
@@ -26,11 +26,10 @@ export type CustomInputProps = {
   postAppend?: React.ReactNode;
   isLoading?: boolean;
   error?: string | ReactNode;
-  inputType?: 'string' | 'number' | 'currency' | 'password';
+  inputType?: "string" | "number" | "currency" | "password";
   forgotPassword?: boolean;
-} & Omit<InputProps, 'size'> &
-  Omit<CustomLabelProps, 'label' | 'error'>;
-
+} & Omit<InputProps, "size"> &
+  Omit<CustomLabelProps, "label" | "error">;
 
 export type TextAreaProps = React.DetailedHTMLProps<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -43,8 +42,8 @@ export type CustomTextAreaProps = {
   labelStyles?: string;
   isRequired?: boolean;
   label?: string;
-  maxLength?: number
-} & Omit<TextAreaProps, 'size'>;
+  maxLength?: number;
+} & Omit<TextAreaProps, "size">;
 
 type BasePasswordFieldProps = {
   hasStrengthMeter?: boolean;
@@ -52,7 +51,7 @@ type BasePasswordFieldProps = {
 
 export type CustomFieldProps = {
   messageType?: {
-    type: 'error' | 'success' | 'info';
+    type: "error" | "success" | "info";
     message: string;
   };
   error?: string | ReactNode;
@@ -155,6 +154,6 @@ export interface FilterProps {
   searchPlaceholder?: string;
   selectPlaceholder?: string;
   testId?: string;
-  searchLoading?: boolean
+  searchLoading?: boolean;
   setFormValues?: React.Dispatch<React.SetStateAction<FormValues>>;
 }
