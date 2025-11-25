@@ -34,11 +34,12 @@ export const ForgotPasswordForm = () => {
                 value={values.email}
                 onChange={handleChange}
                 onBlur={handleBlur}
-                error={touched.email && Boolean(errors.email)}
-                messageType={{
-                  type: errors,
-                  message: touched.email && errors.email,
-                }}
+                error={touched.email ? errors.email : undefined}
+                messageType={
+                  touched.email && errors.email
+                    ? { type: "error", message: errors.email }
+                    : undefined
+                }
               />
             </div>
 

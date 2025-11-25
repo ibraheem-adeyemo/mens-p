@@ -20,8 +20,6 @@ const CustomTextArea = ({
     return inputProps?.onChange ? inputProps?.onChange(event) : undefined;
   };
 
-  const charCount = typeof value === "string" ? value.length : 0;
-
   return (
     <div className="text-sm" data-testid="">
       <div className="mb-2 flex w-full items-center justify-between">
@@ -41,7 +39,7 @@ const CustomTextArea = ({
       {/*${fieldHasBorder ? borderStyling :  'border-none outline-none'*/}
       <div
         data-testid="custom-textarea"
-        className={`bg-input-fill-enabled relative flex w-full items-center rounded border px-3 py-3 placeholder:text-neutral-600 disabled:bg-black ${error ? "border-primary-red-400 text-primary-red-400 outline-primary-red-400" : `text-text-primary ${fieldHasBorder ? borderStyling : "border-none outline-none"}`} ${inputProps.disabled && "cursor-not-allowed text-neutral-600"} pl-3 ${inputProps.className} border-gray-300 dark:border-gray-700`}
+        className={`bg-input-fill-enabled relative flex w-full items-center rounded border px-3 py-3 placeholder:text-neutral-600 disabled:bg-black ${error ? "border-primary-red-400 text-primary-red-400 outline-primary-red-400" : `text-text-primary ${fieldHasBorder ? borderStyling : "border-none outline-none"}`} ${inputProps.disabled && "cursor-not-allowed text-neutral-600"} pl-3 ${className} border-gray-300 dark:border-gray-700`}
       >
         <textarea
           {...inputProps}

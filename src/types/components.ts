@@ -31,19 +31,38 @@ export type CustomInputProps = {
 } & Omit<InputProps, "size"> &
   Omit<CustomLabelProps, "label" | "error">;
 
+export type messageType = {
+  type: "error" | "success" | "info";
+  message: string;
+};
+
 export type TextAreaProps = React.DetailedHTMLProps<
   React.TextareaHTMLAttributes<HTMLTextAreaElement>,
   HTMLTextAreaElement
 >;
 
 export type CustomTextAreaProps = {
+  messageType?: messageType;
   isLoading?: boolean;
   error?: string | ReactNode;
   labelStyles?: string;
   isRequired?: boolean;
   label?: string;
+  borderStyling?: string;
+  fieldHasBorder: boolean;
   maxLength?: number;
 } & Omit<TextAreaProps, "size">;
+
+export type CustomSelectProps = {
+  value: OptionProp;
+  onChange: (value: OptionProp | OptionProp[]) => void;
+  options: OptionProp[];
+  placeholder?: string;
+  side?: "top" | "bottom" | "left" | "right";
+  triggerClassName?: string;
+  contentClassName?: string;
+  testIdPrefix?: string;
+};
 
 type BasePasswordFieldProps = {
   hasStrengthMeter?: boolean;
