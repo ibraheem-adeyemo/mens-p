@@ -54,8 +54,8 @@ export type CustomTextAreaProps = {
 } & Omit<TextAreaProps, "size">;
 
 export type CustomSelectProps = {
-  value: OptionProp;
-  onChange: (value: OptionProp | OptionProp[]) => void;
+  value: string;
+  onChange: (value: string) => void;
   options: OptionProp[];
   placeholder?: string;
   side?: "top" | "bottom" | "left" | "right";
@@ -109,7 +109,7 @@ export type OptionProp = {
 };
 
 interface BaseSelectFieldProps {
-  onChange: (value: OptionProp | OptionProp[]) => void;
+  onChange: (value: string) => void;
 }
 
 export interface MultiSelectFieldProps extends BaseSelectFieldProps {

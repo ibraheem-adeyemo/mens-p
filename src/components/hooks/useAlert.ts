@@ -1,4 +1,4 @@
-import { AlertConsumer } from "@/contexts/alert-context";
+import { AlertConsumer } from "../contexts/alert-context";
 
 export const useAlert = () => {
   const { showAlert } = AlertConsumer();
