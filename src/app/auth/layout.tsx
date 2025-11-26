@@ -42,7 +42,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       <div className="w-full md:w-[55%] lg:w-[60%] min-h-screen flex justify-center items-center">
-        <div className="w-full max-w-[50%] bg-white/10 backdrop-blur-sm rounded-lg">
+        <div className="w-full max-w-[50%] backdrop-blur-sm rounded-lg">
           <div>
             <BackIcon />
           </div>
