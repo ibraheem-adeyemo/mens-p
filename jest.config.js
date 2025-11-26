@@ -6,13 +6,8 @@ const createJestConfig = nextJest({
 });
 
 const config = {
-  // Use jsdom for React component testing
   testEnvironment: "jsdom",
-
-  // Clear mocks before each test
   clearMocks: true,
-
-  // Collect coverage for SonarQube
   collectCoverage: true,
   coverageDirectory: "coverage",
   coverageReporters: ["lcov", "text"],
@@ -25,10 +20,8 @@ const config = {
       statements: 85,
     },
   },
-  // Ignore irrelevant files for coverage
   coveragePathIgnorePatterns: ["/node_modules/", "/coverage/", "/__tests__/"],
 
-  // Collect coverage from source files in src/
   collectCoverageFrom: [
     "src/**/*.{ts,tsx}",
     "!**/*.test.{ts,tsx}",
@@ -38,31 +31,25 @@ const config = {
     "!**/coverage/**",
   ],
 
-  // Handle TypeScript and JavaScript files
   moduleFileExtensions: ["ts", "tsx", "js", "jsx"],
   transform: {
     "^.+\\.(ts|tsx)$": "ts-jest",
     "^.+\\.(js|jsx)$": "babel-jest",
   },
 
-  // Map Next.js module aliases and mock assets
   moduleNameMapper: {
-    "@/(.*)$": "<rootDir>/src/$1",
-    "\\.(css|less|scss|sass)$": "identity-obj-proxy",
-    "\\.(jpg|jpeg|png|gif|svg)$": "<rootDir>/__mocks__/fileMock.js",
+    "^@/(.*)$": "<rootDir>/src/$1",
+    "^.+\\.module\\.(css|sass|scss)$": "identity-obj-proxy",
+    "^.+\\.(css|sass|scss)$": "<rootDir>/__mocks__/styleMock.js",
+    "^.+\\.(jpg|jpeg|png|gif|webp|avif|svg)$":
+      "<rootDir>/__mocks__/fileMock.js",
   },
 
-  // Match test files for sonar.test.inclusions
   testMatch: ["**/?(*.)+(spec|test).[jt]s?(x)"],
-
-  // Ignore build and node_modules for tests
   testPathIgnorePatterns: ["/node_modules/", "/build/", "/dist/"],
-
-  // Setup file for jest-dom matchers
   setupFilesAfterEnv: ["<rootDir>/jest.setup.js"],
-
-  // Increase timeout for CI stability
   testTimeout: 60000,
 };
 
+// IMPORTANT: export Next.js–compatible config
 module.exports = createJestConfig(config);

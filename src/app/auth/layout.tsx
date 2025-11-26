@@ -5,9 +5,16 @@ import Image from "next/image";
 import { LoginIcon } from "@/assets/icons/authIcons";
 import { useTheme } from "next-themes";
 import { BackIcon } from "@/assets/icons/dashboardIcons";
+import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { theme } = useTheme();
+
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const hideOn = ["/auth/login"].includes(pathname);
 
   const LoginText = () => {
     return (
@@ -44,9 +51,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <div className="w-full md:w-[55%] lg:w-[60%] min-h-screen flex justify-center items-center">
         <div className="w-full max-w-[50%] rounded-lg">
-          <div>
-            <BackIcon />
-          </div>
+          {!hideOn && (
+            <button onClick={() => router.back()}>
+              <BackIcon />{" "}
+            </button>
+          )}
           <div className="mb-8">
             <Image
               src={
