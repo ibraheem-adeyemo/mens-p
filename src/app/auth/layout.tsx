@@ -26,9 +26,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   };
   return (
     <div className="flex flex-col md:flex-row w-full min-h-screen">
-      {/* LEFT SIDE IMAGE (30% width on large screens, 100% on mobile) */}
-      <div className="relative w-full md:w-[45%] lg:w-[40%] h-full flex items-center">
-        <div className="relative w-full h-[94vh] ml-[2rem] mt-[1rem] lg:mt-[1.5rem]">
+      {/* LEFT SIDE IMAGE */}
+      <div className="relative w-full md:w-[45%] lg:w-[40%] flex">
+        <div className="relative w-full h-full min-h-screen ml-[2rem] lg:mt-[1.5rem] flex-1">
           <Image
             src="/images/auth-bg.svg"
             alt="login display"
@@ -36,6 +36,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             className="object-cover rounded-2xl"
           />
         </div>
+
         <div className="absolute bottom-[8rem] md:bottom-[8rem] lg:bottom-[4rem] left-1/2 -translate-x-1/2">
           <LoginText />
         </div>
