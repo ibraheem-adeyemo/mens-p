@@ -13,7 +13,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     return (
       <div className="text-white flex flex-col items-center gap-14">
         <div className="flex flex-col items-center gap-[18px]">
-          <h1 className="font-averta font-semibold text-[clamp(20px,4vw,30px)] leading-[100%] text-center">
+          <h1 className="font-averta font-semibold text-[clamp(20px,4vw,1.5rem)] leading-[100%] text-center">
             Manage bank tenants
           </h1>
           <p className=" text-center w-[226px]">
@@ -26,24 +26,24 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   };
   return (
     <div className="flex flex-col md:flex-row w-full min-h-screen">
-      {/* LEFT SIDE IMAGE */}
-      <div className="relative w-full md:w-[45%] lg:w-[40%] flex">
-        <div className="relative w-full h-full min-h-screen ml-[2rem] lg:mt-[1.5rem] flex-1">
-          <Image
-            src="/images/auth-bg.svg"
-            alt="login display"
-            fill
-            className="object-cover rounded-2xl"
-          />
-        </div>
-
-        <div className="absolute bottom-[8rem] md:bottom-[8rem] lg:bottom-[4rem] left-1/2 -translate-x-1/2">
-          <LoginText />
+      <div className="w-full md:w-[45%] lg:w-[40%] flex">
+        <div className="relative w-full flex-1 pl-6 py-6 lg:py-6">
+          <div className="relative w-full h-full rounded-2xl overflow-hidden">
+            <Image
+              src="/images/auth-bg.svg"
+              alt="login display"
+              fill
+              className="object-cover"
+            />
+          </div>
+          <div className="absolute bottom-[6rem] left-1/2 -translate-x-1/2">
+            <LoginText />
+          </div>
         </div>
       </div>
 
       <div className="w-full md:w-[55%] lg:w-[60%] min-h-screen flex justify-center items-center">
-        <div className="w-full max-w-[50%] backdrop-blur-sm rounded-lg">
+        <div className="w-full max-w-[50%] rounded-lg">
           <div>
             <BackIcon />
           </div>
