@@ -52,7 +52,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <div className="w-full md:w-[55%] lg:w-[60%] min-h-screen flex justify-center items-center">
         <div className="w-full max-w-[50%] rounded-lg">
           {!hideOn && (
-            <button onClick={() => router.back()}>
+            <button className="cursor-pointer" onClick={() => router.back()}>
               <BackIcon />{" "}
             </button>
           )}

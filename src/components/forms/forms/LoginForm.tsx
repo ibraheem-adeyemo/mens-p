@@ -7,6 +7,7 @@ import { LOGIN_SCHEMA } from "@/constants/schema";
 import CheckBox from "../custom-checkbox";
 import Link from "next/link";
 import { EyeClosed, EyeOpend } from "@/assets/icons/authIcons";
+import { urls } from "@/constants/constants";
 
 export const LoginForm = () => {
   const [textType, setTextType] = useState<"password" | "text">("password");
@@ -95,7 +96,7 @@ export const LoginForm = () => {
                   }}
                 />
                 <Link
-                  href="/auth/forgotPassword"
+                  href={urls.forgetPasswordPage}
                   className="text-button-primary-fill-active font-bold"
                 >
                   Fogot Password?
