@@ -29,6 +29,8 @@ const config = {
     "!**/__tests__/**",
     "!**/node_modules/**",
     "!**/coverage/**",
+    "!src/**/*.d.ts",
+    "!src/types/**",
   ],
 
   moduleFileExtensions: ["ts", "tsx", "js", "jsx"],
