@@ -5,8 +5,6 @@ import { Formik, Form } from "formik";
 import TextField from "@/components/forms/text-field";
 import Button from "@/components/forms/custom-button";
 import { RESET_PASSWORD_SCHEMA } from "@/constants/schema";
-import { SlEye } from "react-icons/sl";
-import { BsEyeSlash } from "react-icons/bs";
 import PasswordRules, { validatePassword } from "@/components/ui/PasswordRules";
 import { EyeOpend, EyeClosed } from "@/assets/icons/authIcons";
 
@@ -23,7 +21,7 @@ export const ResetPasswordForm = () => {
     confirmPassword: "",
   };
 
-  const handleSubmit = (values: any) => {
+  const handleSubmit = (values: typeof initialValues) => {
     console.log("Updated Password:", values);
     // TODO: call backend reset API
   };
@@ -58,16 +56,23 @@ export const ResetPasswordForm = () => {
                   onBlur={handleBlur}
                   postAppend={
                     showPassword === "text" ? (
-                      <EyeOpend onClick={() => setShowPassword("password")} />
+                      <EyeOpend
+                        data-testid="password-eye-open"
+                        onClick={() => setShowPassword("password")}
+                      />
                     ) : (
-                      <EyeClosed onClick={() => setShowPassword("text")} />
+                      <EyeClosed
+                        data-testid="password-eye-closed"
+                        onClick={() => setShowPassword("text")}
+                      />
                     )
                   }
-                  errors={touched.password && Boolean(errors.password)}
-                  messageType={{
-                    type: errors,
-                    message: touched.password && errors.password,
-                  }}
+                  error={touched.password ? errors.password : undefined}
+                  messageType={
+                    touched.password && errors.password
+                      ? { type: "error", message: errors.password }
+                      : undefined
+                  }
                 />
 
                 <PasswordRules
@@ -86,21 +91,22 @@ export const ResetPasswordForm = () => {
                   postAppend={
                     showConfirmPassword === "text" ? (
                       <EyeOpend
+                        data-testid="confirm-password-eye-open"
                         onClick={() => setShowConfirmPassword("password")}
                       />
                     ) : (
                       <EyeClosed
+                        data-testid="confirm-password-eye-closed"
                         onClick={() => setShowConfirmPassword("text")}
                       />
                     )
                   }
-                  errors={
-                    touched.confirmPassword && Boolean(errors.confirmPassword)
+                  error={touched.password ? errors.password : undefined}
+                  messageType={
+                    touched.password && errors.password
+                      ? { type: "error", message: errors.password }
+                      : undefined
                   }
-                  messageType={{
-                    type: errors,
-                    message: touched.confirmPassword && errors.confirmPassword,
-                  }}
                 />
               </div>
 
