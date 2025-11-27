@@ -31,6 +31,7 @@ const config = {
     "!**/coverage/**",
     "!src/**/*.d.ts",
     "!src/types/**",
+    "!src/assets/**",
   ],
 
   moduleFileExtensions: ["ts", "tsx", "js", "jsx"],
