@@ -1,5 +1,12 @@
-// components/ui/PasswordRules.tsx
 import { Check, X } from "lucide-react";
+
+type RuleKey =
+  | "length"
+  | "number"
+  | "lowercase"
+  | "uppercase"
+  | "special"
+  | "match";
 
 export const validatePassword = (password: string, confirmPassword: string) => {
   return {
@@ -9,7 +16,7 @@ export const validatePassword = (password: string, confirmPassword: string) => {
     uppercase: /[A-Z]/.test(password),
     special: /[^A-Za-z0-9]/.test(password),
     match: password.length > 0 && password === confirmPassword,
-  };
+  } satisfies Record<RuleKey, boolean>;
 };
 
 export default function PasswordRules({
@@ -21,7 +28,7 @@ export default function PasswordRules({
 }) {
   const rules = validatePassword(password, confirmPassword);
 
-  const ruleList = [
+  const ruleList: { key: RuleKey; label: string }[] = [
     { key: "number", label: "1 number" },
     { key: "length", label: "8 characters" },
     { key: "lowercase", label: "1 lowercase letter" },
@@ -41,7 +48,13 @@ export default function PasswordRules({
             key={rule.key}
             className={`
               flex items-center gap-1 px-3 py-1 rounded-full text-sm
-              ${rules[rule.key] ? "bg-green-100 text-green-700" : password.length < 8 ? "bg-gray-100 text-gray-500" : "bg-primary-red-200 text-primary-red-400"}
+              ${
+                rules[rule.key]
+                  ? "bg-green-100 text-green-700"
+                  : password.length < 8
+                    ? "bg-gray-100 text-gray-500"
+                    : "bg-primary-red-200 text-primary-red-400"
+              }
             `}
           >
             {rules[rule.key] ? <Check size={14} /> : <X size={14} />}
