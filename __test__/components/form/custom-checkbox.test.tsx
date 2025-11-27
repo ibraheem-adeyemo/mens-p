@@ -131,8 +131,17 @@ describe("CheckBox Component", () => {
 
     it("renders correctly with empty label", () => {
       render(<CheckBox checked={false} onChange={() => {}} label="" />);
-      const label = screen.getByText("");
+
+      // Find the checkbox container
+      const container = screen.getByTestId("custom-checkbox");
+      expect(container).toBeInTheDocument();
+
+      // Check that the label element exists
+      const label = container.querySelector("label");
       expect(label).toBeInTheDocument();
+
+      // The label text should be empty
+      expect(label?.textContent).toBe("");
     });
 
     it("renders multiple instances independently", () => {

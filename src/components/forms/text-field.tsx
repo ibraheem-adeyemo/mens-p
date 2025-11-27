@@ -63,6 +63,7 @@ const TextField = ({
 
       {!isLoading && (messageType || error) && (
         <div
+          data-testid="textfield-message"
           className={`flex items-center mt-[0.5rem] ${getMessageColor(messageType?.type ?? "default")}`}
         >
           {(error ?? messageType?.type === "error")
