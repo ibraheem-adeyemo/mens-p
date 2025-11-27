@@ -1,0 +1,23 @@
+# Ignore node_modules
+node_modules
+npm-debug.log
+yarn.lock
+package-lock.json
+
+# Ignore build artifacts
+.next
+dist
+out
+
+# Ignore local env files
+.env
+.env.local
+.env.*.local
+
+# Ignore Dockerfiles & scripts not needed in image
+Dockerfile*
+docker-compose.yml
+
+# Ignore git
+.git
+.gitignore

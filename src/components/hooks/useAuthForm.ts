@@ -1,18 +1,5 @@
+import { ILoginFormProp, ISignupFormProp } from "@/types/login";
 import { useState } from "react";
-
-interface ILoginFormProp {
-  email: string;
-  password: string;
-  rememberMe: boolean;
-}
-
-interface ISignupFormProp {
-  firstName: string;
-  lastName: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-}
 
 export const useAuthForm = () => {
   const [rememberMe, setRememberMe] = useState(false);

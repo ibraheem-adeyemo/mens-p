@@ -1,4 +1,4 @@
-FROM iswprodacr.azurecr.io/node:20-alpine AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /usr/app
 
@@ -12,7 +12,7 @@ COPY . .
 
 RUN  npm run build
 
-FROM iswprodacr.azurecr.io/node:20-alpine
+FROM node:20-alpine
 
 COPY nginx.conf /etc/nginx/nginx.conf
 
