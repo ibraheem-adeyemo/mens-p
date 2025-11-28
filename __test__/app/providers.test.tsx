@@ -4,7 +4,7 @@ import Providers from "@/app/providers";
 
 // --- Mock next-themes ---
 jest.mock("next-themes", () => ({
-  ThemeProvider: ({ children, ...props }: any) => {
+  ThemeProvider: ({ children, ...props }: { children: React.ReactElement }) => {
     // expose props for test
     return (
       <div data-testid="theme-provider" data-props={JSON.stringify(props)}>
@@ -19,7 +19,7 @@ jest.mock("react-redux", () => {
   const Actual = jest.requireActual("react-redux");
   return {
     ...Actual,
-    Provider: ({ children }: any) => (
+    Provider: ({ children }: { children: React.ReactElement }) => (
       <div data-testid="redux-provider">{children}</div>
     ),
     useSelector: jest.fn(),

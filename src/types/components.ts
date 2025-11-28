@@ -116,7 +116,7 @@ export interface MultiSelectFieldProps extends BaseSelectFieldProps {
   id: string;
   placeholder: string;
   options: OptionProp[];
-  isMulti?: true;
+  isMulti?: boolean;
   isSearchable?: boolean;
   searchPlaceholder?: string;
   defaultValue?: OptionProp[];
@@ -137,7 +137,7 @@ export interface SelectFieldProps extends BaseSelectFieldProps {
   name?: string;
   placeholder: string;
   options: OptionProp[];
-  isMulti?: false;
+  isMulti?: boolean;
   isSearchable?: boolean;
   searchPlaceholder?: string;
   defaultValue?: OptionProp;

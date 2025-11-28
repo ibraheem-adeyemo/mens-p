@@ -8,7 +8,7 @@ jest.mock("@/components/forms/custom-button", () =>
 );
 
 // ---- Mock next/image to avoid actual image rendering ----
-jest.mock("next/image", () => (props: any) => {
+jest.mock("next/image", () => (props: { src: string; alt: string }) => {
   return (
     <img
       data-testid="mock-image"

@@ -147,8 +147,11 @@ describe("SelectField Component", () => {
   it("prevents adding previously selected global options", () => {
     // Simulate globalSelectedOptions containing Option 1
     const SelectFieldModule =
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       require("@/components/forms/select-field").default;
-    (SelectFieldModule as any).globalSelectedOptions = { test: options[0] };
+    (
+      SelectFieldModule as { globalSelectedOptions: object }
+    ).globalSelectedOptions = { test: options[0] };
 
     render(<SelectField {...baseProps} />);
     const wrapper = screen.getByTestId("select-field");
@@ -235,10 +238,16 @@ describe("SelectField Component", () => {
 
   it("resets globalSelectedOptions on mount", () => {
     const SelectFieldModule =
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       require("@/components/ui/select/select-field").default;
-    (SelectFieldModule as any).globalSelectedOptions = { test: options[0] };
+    (
+      SelectFieldModule as { globalSelectedOptions: object }
+    ).globalSelectedOptions = { test: options[0] };
 
     render(<SelectField {...baseProps} />);
-    expect((SelectFieldModule as any).globalSelectedOptions).toEqual({});
+    expect(
+      (SelectFieldModule as { globalSelectedOptions: object })
+        .globalSelectedOptions,
+    ).toEqual({});
   });
 });
