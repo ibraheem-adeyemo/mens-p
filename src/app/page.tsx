@@ -1,8 +1,16 @@
-export default async function Home() {
-  return (
-    <div className="p-6">
-      <h1 className="text-2xl font-semibold">Welcome</h1>
-      <p className="text-gray-500 mt-2">You are successfully authenticated.</p>
-    </div>
-  );
-}
+"use client";
+import React, { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { Routes } from "@/constants/routes";
+
+const Home = () => {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.push(Routes.login);
+  });
+
+  return <div className="block"></div>;
+};
+
+export default Home;

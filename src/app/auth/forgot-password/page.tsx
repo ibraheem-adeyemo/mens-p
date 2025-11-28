@@ -6,9 +6,7 @@ import { constants } from "@/constants/constants";
 import React, { useState } from "react";
 
 const page = () => {
-  const [renderComponent, setRenderComponent] = useState(
-    constants.FORGOT_PASSWORD,
-  );
+  const [renderComponent, setRenderComponent] = useState(constants.SENT_EMAIL);
 
   const ForgotPswd = () => (
     <div>

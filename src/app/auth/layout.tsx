@@ -14,7 +14,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const hideOn = ["/auth/login"].includes(pathname);
+  const hideOn = ["/auth/login", "/auth/reset-password-successful"].includes(
+    pathname,
+  );
 
   const LoginText = () => {
     return (

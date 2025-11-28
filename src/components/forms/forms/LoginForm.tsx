@@ -44,7 +44,7 @@ export const LoginForm = () => {
                   id="email"
                   name="email"
                   label="Email Address"
-                  placeholder="Enter a valid email"
+                  placeholder="testname@test.com"
                   value={values.email}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     handleChange(e);
@@ -63,7 +63,7 @@ export const LoginForm = () => {
                   id="Password"
                   name="password"
                   label="Password"
-                  placeholder="Kindly enter you password"
+                  placeholder="Enter password"
                   type={textType}
                   value={values.password}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
