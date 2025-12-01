@@ -1,5 +1,11 @@
 import * as Yup from "yup";
 
+export const WELCOME_SCHEMA = Yup.object().shape({
+  password: Yup.string()
+    .min(8, "Password must be at least 8 characters")
+    .required("Password is required"),
+});
+
 export const LOGIN_SCHEMA = Yup.object().shape({
   email: Yup.string()
     .email("Please enter a valid email address")

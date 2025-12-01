@@ -3,7 +3,7 @@ import { Form, Formik } from "formik";
 import TextField from "@/components/forms/text-field";
 import Button from "@/components/forms/custom-button";
 import { useAuthForm } from "@/components/hooks/useAuthForm";
-import { LOGIN_SCHEMA } from "@/constants/schema";
+import { WELCOME_SCHEMA } from "@/constants/schema";
 import Link from "next/link";
 import { EyeClosed, EyeOpend } from "@/assets/icons/authIcons";
 import { urls } from "@/constants/constants";
@@ -20,7 +20,7 @@ export const WelcomeBackForm = () => {
           initialValues={initialLoginValue}
           validateOnBlur={true}
           validateOnChange={false}
-          validationSchema={LOGIN_SCHEMA}
+          validationSchema={WELCOME_SCHEMA}
           onSubmit={handleLoginSubmit}
         >
           {({
@@ -54,7 +54,7 @@ export const WelcomeBackForm = () => {
                     )
                   }
                   onBlur={handleBlur}
-                  error={touched.password ? errors.email : undefined}
+                  error={touched.password ? errors.password : undefined}
                   messageType={
                     touched.password && errors.password
                       ? { type: "error", message: errors.password }
@@ -67,7 +67,7 @@ export const WelcomeBackForm = () => {
                   href={urls.forgetPasswordPage}
                   className="text-button-primary-fill-active font-bold"
                 >
-                  Fogot Password?
+                  Forgot Password?
                 </Link>
               </div>
               <Button text="Log In" className="mt-10" />
