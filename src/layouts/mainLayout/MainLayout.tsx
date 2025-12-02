@@ -35,7 +35,9 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         {/* <Navbar toggleSidebar={() => setSidebarOpen((s) => !s)} /> */}
         {/* Main content area */}
 
-        <main className="flex-1 px-6 py-6 text-text-primary">{children}</main>
+        <main className="flex-1 px-6 py-6 text-text-primary bg-surface-secondary">
+          {children}
+        </main>
 
         <footer className="border-t border-input-fill-disabled text-center py-4 text-sm text-gray-500">
           © {new Date().getFullYear()} MyApp. All rights reserved.
