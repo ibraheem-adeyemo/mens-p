@@ -7,3 +7,19 @@ export type BankActionResponse = {
   lastActive?: string;
   status?: string;
 };
+
+export type BankMarchantResponse = {
+  id?: number | string;
+  merchantName: string;
+  merchantId: string;
+  category: string;
+  lastLogin: string;
+  status: string;
+};
+
+export type BankActivityResponse = {
+  id: number | string;
+  date: string;
+  actor: string;
+  action: string;
+};

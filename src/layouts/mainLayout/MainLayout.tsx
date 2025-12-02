@@ -3,9 +3,12 @@
 import Header from "../header/Header";
 import { Sidebar } from "../sidebar/index";
 import { useState } from "react";
+import Image from "next/image";
+import { useTheme } from "next-themes";
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { theme } = useTheme();
 
   return (
     <div className="min-h-screen flex text-gray-900">
@@ -39,8 +42,20 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
           {children}
         </main>
 
-        <footer className="border-t border-input-fill-disabled text-center py-4 text-sm text-gray-500">
-          © {new Date().getFullYear()} MyApp. All rights reserved.
+        <footer className="border-t border-input-fill-disabled text-center flex w-full justify-center py-4 text-sm text-gray-500">
+          <div className="flex">
+            <span>Powered by</span>
+            <Image
+              src={
+                theme === "dark"
+                  ? "/brand/interswitch-logo-dark.svg"
+                  : "/brand/interswitch-logo.svg"
+              }
+              alt="Interswitch logo"
+              width={100}
+              height={40}
+            />
+          </div>
         </footer>
       </div>
     </div>
