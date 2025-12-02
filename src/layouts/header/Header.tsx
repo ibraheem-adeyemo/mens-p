@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { CustomSelect } from "@/components/ui/select/custom-select";
 import { Menu } from "lucide-react";
 import NotificationDropdown from "@/components/ui/dropdown/NotificationDropdown";
-import UserMenuDropdown from "@/components/ui/dropdown/UserMenuDropdown";
+import UserAvatar from "@/components/ui/user-avarter/user-avatar";
+import ThemeToggle from "@/components/ui/theme-toggle";
 
 const Header = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
   return (
@@ -37,27 +37,21 @@ const Header = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
 
         {/* Middle section */}
         <div className="hidden w-[max(40rem,60%)] md:flex">
-          {/* <SearchBar /> */}
-          <div className="w-[200px]">
-            <CustomSelect
-              options={[]}
-              value={"value"}
-              onChange={() => console.log("")}
-              triggerClassName="bg-[var(--neutral-200)]"
-            />
-          </div>
+          <div className="w-[200px]">Page</div>
         </div>
 
         {/* Right section */}
-        <div className="flex items-center justify-end flex-1 gap-4">
+        <div className="flex items-center justify-end flex-1 gap-4 pr-8">
           {/* Theme toggle */}
           {/* <ThemeToggle /> */}
 
           {/* Placeholder for dropdowns */}
           {/* <BrowseDropdown />
           <MessageDropdown /> */}
+          <ThemeToggle />
           <NotificationDropdown />
-          <UserMenuDropdown />
+          <UserAvatar />
+          {/* <UserMenuDropdown /> */}
         </div>
       </div>
     </header>
