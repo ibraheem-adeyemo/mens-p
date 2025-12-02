@@ -219,7 +219,7 @@ const SelectField = ({
         id={id}
         ref={inputRef}
         tabIndex={0}
-        className={`${className} bg-surface-primary text-16 relative flex cursor-pointer items-center justify-between rounded px-3 py-4.5 select-none ${error ? "border-brand-red text-brand-red outline-brand-red" : "text-text-secondary"} ${disabled ? "!cursor-not-allowed !text-white" : ""}`}
+        className={`${className} text-16 relative flex cursor-pointer items-center justify-between rounded px-3 py-4.5 select-none ${error ? "border-brand-red text-brand-red outline-brand-red" : "text-text-secondary"} ${disabled ? "!cursor-not-allowed !text-white" : ""}`}
         onClick={handleInputClick}
         onKeyDown={(e) => {
           if ((e.key === "Enter" || e.key === " ") && !disabled) {
