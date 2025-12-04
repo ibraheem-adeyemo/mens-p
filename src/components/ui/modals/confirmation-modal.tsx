@@ -14,6 +14,7 @@ interface ConfirmationModalProps {
   cancelButtonClassName?: string;
   onConfirm: () => void;
   onCancel?: () => void;
+  confirmButtondisabled?: boolean;
 }
 
 const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
@@ -24,6 +25,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   confirmText = "Yes, Confirm",
   cancelText = "Cancel",
   loading = false,
+  confirmButtondisabled = false,
   confirmButtonClassName = "text-button-primary-label-all",
   cancelButtonClassName = "text-text-primary bg-white dark:bg-transparent",
   onConfirm,
@@ -39,12 +41,13 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       return handleClose();
     }
   };
+
   return (
     <ModalWrapper open={open} handleClose={handleClose} title={title}>
       <div className="flex flex-col gap-6">
-        <p className="text-text-secondary px-4 py-6 text-[0.9rem] font-[400]">
+        <div className="text-text-secondary px-4 py-6 text-[0.9rem] font-[400]">
           {message}
-        </p>
+        </div>
 
         <div className="dark:bg-surface-primary flex justify-end gap-3 border-t border-neutral-300 bg-neutral-200 p-4 dark:border-[#33353A]">
           <Button
@@ -57,6 +60,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
             text={confirmText}
             onClick={onConfirm}
             isLoading={loading}
+            disabled={confirmButtondisabled}
             className={`${baseButtonClasses} ${confirmButtonClassName}`}
           />
         </div>

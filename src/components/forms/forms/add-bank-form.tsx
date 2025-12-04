@@ -6,6 +6,7 @@ import InfoAlert from "@/components/ui/info-alert";
 import FileUpload from "@/components/ui/file-upload";
 import TextField from "../text-field";
 import SelectField from "@/components/ui/select/select-field";
+import { useEffect } from "react";
 
 const banks = [
   { label: "First Bank", value: "011" },
@@ -19,7 +20,11 @@ const validationSchema = Yup.object({
   logo: Yup.mixed().required("Logo is required"),
 });
 
-export default function AddBankForm() {
+export default function AddBankForm({
+  setDialogueFormStatus,
+}: {
+  setDialogueFormStatus: (status: boolean) => void;
+}) {
   return (
     <Formik
       initialValues={{
@@ -32,8 +37,22 @@ export default function AddBankForm() {
       onSubmit={(values) => {
         console.log(values);
       }}
+      validateOnMount={true}
     >
-      {({ values, errors, touched, setFieldValue }) => {
+      {({ values, errors, touched, isValid, dirty, setFieldValue }) => {
+        useEffect(() => {
+          if (isValid && dirty) {
+            setDialogueFormStatus(true);
+            console.log(
+              "Form is ready to be submitted",
+              isValid,
+              errors,
+              values,
+            );
+          } else {
+            setDialogueFormStatus(false);
+          }
+        }, [isValid, dirty]);
         return (
           <Form className="space-y-6">
             <InfoAlert message='The bank will be created with an initial status of "Active" and can start onboarding merchants immediately.' />
@@ -51,6 +70,7 @@ export default function AddBankForm() {
               onChange={(option) => {
                 if (Array.isArray(option)) return;
                 setFieldValue("bankCode", option.value);
+                setFieldValue("codeDisplay", option.value);
               }}
               error={errors.bankCode}
               // touched={touched.bankCode}

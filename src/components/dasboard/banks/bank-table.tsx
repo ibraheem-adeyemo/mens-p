@@ -20,9 +20,12 @@ const BankTable = ({
   isLoading: boolean;
   resetTable: () => void;
 }) => {
-  const { open, setOpen } = useConfirmationDialog({
-    handleClose: () => console.log("close"),
-  });
+  const { open, setOpen, dialogueFormCanBeSubmitted, setDialogueFormStatus } =
+    useConfirmationDialog({
+      handleClose: () => console.log("close"),
+    });
+
+  console.log(dialogueFormCanBeSubmitted);
 
   const [openBankId, setOpenBankId] = useState<number | null>();
   const columns: ColumnDef<BankActionResponse>[] = [
@@ -39,7 +42,7 @@ const BankTable = ({
       header: "Api Status",
       cell: (info) => {
         return (
-          <div className="flex">
+          <div className="flex items-center">
             <span className="bg-active-green-500 mr-4 h-2 w-2 rounded-full"></span>
             <span className="flex-1 capitalize">{String(info.getValue())}</span>
           </div>
@@ -97,8 +100,10 @@ const BankTable = ({
     <>
       <ConfirmationModal
         title="Add Bank"
-        message={<AddBankForm />}
+        message={<AddBankForm setDialogueFormStatus={setDialogueFormStatus} />}
         open={open}
+        confirmText="Add Bank"
+        confirmButtondisabled={!dialogueFormCanBeSubmitted}
         handleClose={() => setOpen(false)}
         onConfirm={() => console.log("confirmed")}
       />
