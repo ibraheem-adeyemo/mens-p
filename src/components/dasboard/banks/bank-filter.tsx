@@ -30,7 +30,11 @@ const BankFilter = () => {
           />
         </div>
         <div className="flex-1">
-          <SearchInput value="" onChange={handleSearch} />
+          <SearchInput
+            value=""
+            onChange={handleSearch}
+            placeholder="Search by name or code"
+          />
         </div>
       </div>
     </div>

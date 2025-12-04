@@ -39,6 +39,7 @@ const STATUS_MAP: Record<string, Variant> = {
   error: "error",
   disabled: "error",
   declined: "error",
+  suspended: "error",
   "disable user": "disable",
 
   pending: "pending",

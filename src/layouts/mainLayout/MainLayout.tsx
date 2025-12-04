@@ -43,7 +43,7 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         </main>
 
         <footer className="border-t border-input-fill-disabled text-center flex w-full justify-center py-4 text-sm text-gray-500">
-          <div className="flex">
+          <div className="flex items-center gap-3">
             <span>Powered by</span>
             <Image
               src={

@@ -16,7 +16,7 @@ const BankTable = ({
   resetTable,
   isLoading,
 }: {
-  data: [];
+  data: BankActionResponse[];
   isLoading: boolean;
   resetTable: () => void;
 }) => {
@@ -39,14 +39,17 @@ const BankTable = ({
       header: "Api Status",
       cell: (info) => {
         return (
-          <StatusPill text={String(info.getValue())} isLoading={isLoading} />
+          <div className="flex">
+            <span className="bg-active-green-500 mr-4 h-2 w-2 rounded-full"></span>
+            <span className="flex-1 capitalize">{String(info.getValue())}</span>
+          </div>
         );
       },
     },
 
     {
-      accessorKey: "marchants",
-      header: "Marchants",
+      accessorKey: "merchants",
+      header: "Merchants",
     },
     {
       accessorKey: "lastActive",
