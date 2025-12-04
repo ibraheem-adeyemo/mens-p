@@ -3,10 +3,13 @@
 import { SearchInput } from "@/components/ui/search-input";
 import SelectField from "@/components/ui/select/select-field";
 import { bankStatusData } from "@/constants/mocks/mocks";
+import { OptionProp } from "@/types/components";
+import { useState } from "react";
 
 const BankFilter = () => {
-  const handleOnSelect = () => {
-    console.log("Handle select");
+  const [selectValue, setSelectValue] = useState<OptionProp | OptionProp[]>();
+  const handleOnSelect = (e: OptionProp | OptionProp[]) => {
+    setSelectValue(e);
   };
 
   const handleSearch = () => {
@@ -19,7 +22,7 @@ const BankFilter = () => {
           <SelectField
             id="selected field id"
             placeholder="All"
-            value={{ label: "All", value: "all" }}
+            value={selectValue}
             onChange={handleOnSelect}
             options={bankStatusData}
             label="Status"

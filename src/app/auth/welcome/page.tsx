@@ -1,7 +1,7 @@
 "use client";
 
 import { AuthAvarterIcon } from "@/assets/icons/authIcons";
-import { WelcomeBackForm } from "@/components/forms/forms/WelcomeBackForm";
+import { WelcomeBackForm } from "@/components/forms/forms/welcome-back-form";
 
 export default function LoginPage() {
   return (

@@ -108,11 +108,11 @@ const SelectField = ({
     if (value === undefined) {
       setSelectedValue(newValue);
     }
-    onChange(newValue[0].value);
+    onChange(newValue[0]);
   };
 
   const onItemClick = (option: OptionProp) => {
-    let newValue;
+    let newValue: OptionProp | OptionProp[];
 
     if (isMulti) {
       const currentValues = Array.isArray(selectedValue) ? selectedValue : [];
@@ -134,7 +134,11 @@ const SelectField = ({
       setSelectedValue(newValue);
     }
     globalSelectedOptions[id] = option;
-    onChange(""); //(isMulti ? (newValue as OptionProp[]) : (newValue as OptionProp));
+    if (isMulti) {
+      onChange(newValue as OptionProp[]);
+    } else {
+      onChange(newValue as OptionProp);
+    }
   };
 
   const isSelected = (option: OptionProp): boolean => {

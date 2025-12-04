@@ -85,7 +85,7 @@ const CustomInput = ({
         name={inputProps.name}
         onChange={handleOnChange}
         type={getType() ?? "text"}
-        // value={getValue()}
+        value={getValue()}
         className={
           "h-full w-full min-w-0 bg-transparent outline-none hover:bg-transparent focus:ring-0 active:bg-transparent"
         }

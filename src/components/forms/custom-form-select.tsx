@@ -23,7 +23,7 @@ const CustomFormSelect = ({
   fieldHasBorder,
   borderStyling,
   ...inputProps
-}: SelectFieldProps & SpecialBorderProps & { messageType: messageType }) => {
+}: SelectFieldProps & SpecialBorderProps & { messageType?: messageType }) => {
   return (
     <div className="text-sm" data-testid="">
       <div className="mb-2 flex w-full items-center justify-between">

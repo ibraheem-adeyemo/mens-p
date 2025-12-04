@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { ForgotPasswordForm } from "@/components/forms/forms/ForgotPasswordForm";
+import { ForgotPasswordForm } from "@/components/forms/forms/forgot-password-form";
 import { FORGOT_PASSWORD_SCHEMA } from "@/constants/schema";
 
 // ---- Mock TextField ----

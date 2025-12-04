@@ -7,6 +7,9 @@ import StatusPill from "@/components/ui/table/status-pill";
 
 import { BankActionResponse } from "@/types/services/bank.type";
 import OptionsDropdown from "@/components/ui/dropdown/options-dropdown";
+import ConfirmationModal from "@/components/ui/modals/confirmation-modal";
+import AddBankForm from "@/components/forms/forms/add-bank-form";
+import { useConfirmationDialog } from "@/components/hooks/useConfirmationDialog";
 
 const BankTable = ({
   data,
@@ -17,7 +20,7 @@ const BankTable = ({
   isLoading: boolean;
   resetTable: () => void;
 }) => {
-  //   const { open, setOpen } = useConfirmationDialog({});
+    const { open, setOpen } = useConfirmationDialog({handleClose: ()=>console.log('close')});
 
   const [openBankId, setOpenBankId] = useState<number | null>();
   const columns: ColumnDef<BankActionResponse>[] = [
@@ -87,6 +90,13 @@ const BankTable = ({
 
   return (
     <>
+      <ConfirmationModal
+        title="Add Bank"
+        message={<AddBankForm />}
+        open={open}
+        handleClose={() => setOpen(false)}
+        onConfirm={() => console.log("confirmed")}
+      />
       <DataTable
         columns={columns}
         isLoading={isLoading}
@@ -99,7 +109,7 @@ const BankTable = ({
         buttonClassName="text-button-primary-label-all flex !h-fit items-center gap-2 !w-fit !py-2 font-semibold"
         buttonIconClassName="text-button-primary-label-all"
         buttonText="Add Bank"
-        buttonClick={() => console.log(true)}
+        buttonClick={() => setOpen(true)}
         showTableTitle
       />
     </>

@@ -14,7 +14,6 @@ export default function ThemeToggle() {
 
   if (!mounted) return null;
 
-  console.log(theme);
   return (
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}

@@ -1,7 +1,7 @@
 "use client";
 
-import EmailSent from "@/components/forms/forms/EmailSent";
-import { ForgotPasswordForm } from "@/components/forms/forms/ForgotPasswordForm";
+import EmailSent from "@/components/forms/forms/email-sent";
+import { ForgotPasswordForm } from "@/components/forms/forms/forgot-password-form";
 import { constants } from "@/constants/constants";
 import React, { useState } from "react";
 
