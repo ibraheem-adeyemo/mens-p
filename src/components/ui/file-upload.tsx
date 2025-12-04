@@ -10,8 +10,8 @@ export default function FileUpload({
   name: string;
   setFieldValue: (field: string, value: File | null) => void;
 }) {
-    const [fileUploaded, setFileUploaded] = useState<File | null>(null);
-    
+  const [fileUploaded, setFileUploaded] = useState<File | null>(null);
+
   const fileRef = useRef<HTMLInputElement | null>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -38,7 +38,9 @@ export default function FileUpload({
         <p className="text-text-secondary text-sm">
           JPG or PNG. File size, no more than 10MB
         </p>
-        {fileUploaded && <small className="mt-[0.5rem]">{fileUploaded.name}</small>}
+        {fileUploaded && (
+          <small className="mt-[0.5rem]">{fileUploaded.name}</small>
+        )}
       </div>
 
       <input

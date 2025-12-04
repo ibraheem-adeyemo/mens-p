@@ -20,7 +20,9 @@ const BankTable = ({
   isLoading: boolean;
   resetTable: () => void;
 }) => {
-    const { open, setOpen } = useConfirmationDialog({handleClose: ()=>console.log('close')});
+  const { open, setOpen } = useConfirmationDialog({
+    handleClose: () => console.log("close"),
+  });
 
   const [openBankId, setOpenBankId] = useState<number | null>();
   const columns: ColumnDef<BankActionResponse>[] = [

@@ -19,7 +19,6 @@ export const CustomSelect = ({
   contentClassName = "",
   testIdPrefix = "select",
 }: CustomSelectProps) => {
-    
   return (
     <Select
       data-testid={`${testIdPrefix}-select`}
