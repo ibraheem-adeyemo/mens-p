@@ -8,12 +8,17 @@ import { useState } from "react";
 
 const BankFilter = () => {
   const [selectValue, setSelectValue] = useState<OptionProp | OptionProp[]>();
+  const [searchValue, setSearchValue] = useState("");
   const handleOnSelect = (e: OptionProp | OptionProp[]) => {
     setSelectValue(e);
   };
 
-  const handleSearch = () => {
-    console.log("Handle search");
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchValue(value);
+
+    // optional live search
+    console.log("Live searching:", value);
   };
   return (
     <div>
@@ -31,8 +36,8 @@ const BankFilter = () => {
         </div>
         <div className="flex-1">
           <SearchInput
-            value=""
-            onChange={handleSearch}
+            value={searchValue}
+            onChange={handleSearchChange}
             placeholder="Search by name or code"
           />
         </div>
