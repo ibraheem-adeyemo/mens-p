@@ -10,7 +10,7 @@ const config = {
   clearMocks: true,
   collectCoverage: true,
   coverageDirectory: "coverage",
-  coverageReporters: ["lcov", "text"],
+  coverageReporters: ["lcov", "text", "html"],
   coverageProvider: "v8",
   coverageThreshold: {
     global: {
@@ -30,6 +30,7 @@ const config = {
     "!**/node_modules/**",
     "!**/coverage/**",
     "!src/**/*.d.ts",
+    "!src/**/index.ts",
     "!src/types/**",
     "!src/assets/**",
   ],

@@ -7,7 +7,7 @@ export const useAuthForm = () => {
   const initialLoginValue: ILoginFormProp = {
     email: "",
     password: "",
-    rememberMe: rememberMe,
+    rememberMe,
   };
 
   const initialSignupValue: ISignupFormProp = {
@@ -18,8 +18,9 @@ export const useAuthForm = () => {
     confirmPassword: "",
   };
 
-  const [loginFormData, setLoginFormData] =
-    useState<ILoginFormProp>(initialLoginValue);
+  const [loginFormData, setLoginFormData] = useState<ILoginFormProp>({
+    ...initialLoginValue,
+  });
 
   const [signupFormData, setSignupFormData] =
     useState<ISignupFormProp>(initialSignupValue);
@@ -28,6 +29,14 @@ export const useAuthForm = () => {
     setLoginFormData((prev) => ({
       ...prev,
       [field]: value,
+    }));
+  };
+
+  const setRememberMeAndUpdateLogin = (value: boolean) => {
+    setRememberMe(value);
+    setLoginFormData((prev) => ({
+      ...prev,
+      rememberMe: value,
     }));
   };
 
@@ -64,7 +73,7 @@ export const useAuthForm = () => {
     initialLoginValue,
     updateLoginFormData,
     handleLoginSubmit,
-    setRememberMe,
+    setRememberMe: setRememberMeAndUpdateLogin,
 
     // signup
     signupFormData,
