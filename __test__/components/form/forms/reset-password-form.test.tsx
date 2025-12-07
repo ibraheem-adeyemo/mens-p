@@ -1,7 +1,7 @@
 // __tests__/ResetPasswordForm.test.tsx
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { ResetPasswordForm } from "@/components/forms/forms/ResetPasswordForm";
+import { ResetPasswordForm } from "@/components/forms/forms/reset-password-form";
 
 interface IconProps {
   onClick: () => void;

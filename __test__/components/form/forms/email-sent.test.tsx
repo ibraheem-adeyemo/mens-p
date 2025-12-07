@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { render, screen } from "@testing-library/react";
-import EmailSent from "@/components/forms/forms/EmailSent";
+import EmailSent from "@/components/forms/forms/email-sent";
 
 // ---- Mock Button Component ----
 jest.mock("@/components/forms/custom-button", () =>

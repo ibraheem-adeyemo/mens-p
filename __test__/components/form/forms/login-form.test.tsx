@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { LoginForm } from "@/components/forms/forms/LoginForm";
+import { LoginForm } from "@/components/forms/forms/login-form";
 import { useAuthForm } from "@/components/hooks/useAuthForm";
 
 // ---- Mock child components so we focus on LoginForm behavior ----

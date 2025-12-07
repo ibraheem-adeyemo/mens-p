@@ -2,7 +2,7 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { WelcomeBackForm } from "@/components/forms/forms/WelcomeBackForm";
+import { WelcomeBackForm } from "@/components/forms/forms/welcome-back-form";
 import { waitFor } from "@testing-library/react";
 
 interface NextLinkProps {

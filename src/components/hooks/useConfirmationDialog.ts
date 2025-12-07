@@ -10,7 +10,12 @@ export const useConfirmationDialog = ({
   onConfirm,
 }: ConfirmationDialogProps) => {
   const [open, setOpen] = useState(false);
+  const [dialogueFormCanBeSubmitted, setDialogueFormCanBeSubmitted] =
+    useState<boolean>(false);
 
+  const setDialogueFormStatus = (status: boolean) => {
+    setDialogueFormCanBeSubmitted(status);
+  };
   const openDialog = () => setOpen(true);
   const closeDialog = () => {
     setOpen(false);
@@ -24,6 +29,8 @@ export const useConfirmationDialog = ({
 
   return {
     open,
+    dialogueFormCanBeSubmitted,
+    setDialogueFormStatus,
     openDialog,
     closeDialog,
     handleConfirm,

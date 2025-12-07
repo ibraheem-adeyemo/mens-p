@@ -85,15 +85,40 @@ export const SignOutIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
   >
     <path
       d="M16.2498 10H10.3123"
-      stroke="#EE312A"
+      stroke="currentColor"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
       d="M15.7632 13.7501C14.9548 14.9923 13.7666 15.9399 12.3758 16.4518C10.9849 16.9638 9.46594 17.0125 8.04515 16.5909C6.62435 16.1693 5.37784 15.2998 4.49139 14.1121C3.60495 12.9244 3.12604 11.482 3.12605 9.99999C3.12605 8.51795 3.60497 7.07559 4.49141 5.88788C5.37786 4.70017 6.62438 3.83071 8.04517 3.40908C9.46597 2.98746 10.985 3.03624 12.3758 3.54816C13.7666 4.06009 14.9548 5.00774 15.7632 6.24988"
-      stroke="#EE312A"
+      stroke="currentColor"
       strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+export const UserIcon2: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
+    <path
+      d="M8 10C10.2091 10 12 8.20914 12 6C12 3.79086 10.2091 2 8 2C5.79086 2 4 3.79086 4 6C4 8.20914 5.79086 10 8 10Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeMiterlimit="10"
+    />
+    <path
+      d="M1.93681 13.4994C2.55154 12.4354 3.43545 11.5519 4.49974 10.9376C5.56404 10.3234 6.77124 9.99999 8.00007 10C9.22891 10 10.4361 10.3234 11.5004 10.9377C12.5647 11.552 13.4486 12.4355 14.0633 13.4995"
+      stroke="currentColor"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
     />

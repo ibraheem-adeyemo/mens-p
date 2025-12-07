@@ -109,7 +109,7 @@ export type OptionProp = {
 };
 
 interface BaseSelectFieldProps {
-  onChange: (value: string) => void;
+  onChange: (value: OptionProp | OptionProp[]) => void;
 }
 
 export interface MultiSelectFieldProps extends BaseSelectFieldProps {
@@ -150,7 +150,7 @@ export interface SelectFieldProps extends BaseSelectFieldProps {
   labelStyles?: string;
   isRequired?: boolean;
   className?: string;
-  value?: OptionProp;
+  value?: OptionProp | OptionProp[];
 }
 
 export interface AuditDto {
