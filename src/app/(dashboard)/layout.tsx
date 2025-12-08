@@ -1,4 +1,4 @@
-import MainLayout from "@/layouts/mainLayout/MainLayout";
+import MainLayout from "@/components/layouts/mainLayout/MainLayout";
 import React, { ReactNode } from "react";
 
 const layout = ({ children }: { children: ReactNode }) => {
