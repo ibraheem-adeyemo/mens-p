@@ -1,6 +1,7 @@
 import {
   BankActionResponse,
   BankActivityResponse,
+  BankDataDetail,
   BankMarchantResponse,
 } from "@/types/services/bank.type";
 
@@ -19,7 +20,7 @@ export const bankStatusData = [
   },
 ];
 
-export const bankData = {
+export const bankData: BankDataDetail = {
   logo: "/images/logos/first-bank-logo.jpg",
   name: "First Bank Bank",
   email: "info@dstvnigeria.com",

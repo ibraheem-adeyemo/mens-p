@@ -1,7 +1,7 @@
 import MainLayout from "@/layouts/mainLayout/MainLayout";
-import React, { ReactElement } from "react";
+import React, { ReactNode } from "react";
 
-const layout = ({ children }: { children: ReactElement }) => {
+const layout = ({ children }: { children: ReactNode }) => {
   return <MainLayout>{children}</MainLayout>;
 };
 

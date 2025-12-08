@@ -5,12 +5,19 @@ import SelectField from "@/components/ui/select/select-field";
 import { bankStatusData } from "@/constants/mocks/mocks";
 import { OptionProp } from "@/types/components";
 import { useState } from "react";
+import { BankStatus, useBank } from "@/components/hooks/useBank";
 
 const BankFilter = () => {
   const [selectValue, setSelectValue] = useState<OptionProp | OptionProp[]>();
   const [searchValue, setSearchValue] = useState("");
+  const { setStatusFilter } = useBank();
+
   const handleOnSelect = (e: OptionProp | OptionProp[]) => {
+    const value: BankStatus = Array.isArray(e)
+      ? "All"
+      : (e.value as unknown as BankStatus);
     setSelectValue(e);
+    setStatusFilter(value);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
