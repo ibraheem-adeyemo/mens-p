@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ReactElement } from "react";
+import { BankDataDetail } from "@/types/services/bank.type";
 export const Card = ({
   children,
   title = "",
@@ -44,7 +45,7 @@ export const MetricItem = ({
   growth,
 }: {
   label: string;
-  value: string;
+  value: string | number;
   growth: string;
 }) => {
   return (
@@ -62,7 +63,7 @@ export const MetricItem = ({
   );
 };
 
-export const BankProfileCard = ({ data }) => {
+export const BankProfileCard = ({ data }: { data: BankDataDetail }) => {
   return (
     <div className="space-y-4">
       {/* Top Section */}

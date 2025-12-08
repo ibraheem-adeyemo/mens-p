@@ -8,6 +8,17 @@ export type BankActionResponse = {
   status?: string;
 };
 
+export type BankDataDetail = {
+  logo: string;
+  name: string;
+  email: string;
+  status: string;
+  bankCode: string;
+  apiStatus: string;
+  activeMerchants: number;
+  growth: string;
+};
+
 export type BankMarchantResponse = {
   id?: number | string;
   merchantName: string;

@@ -1,10 +1,11 @@
 "use client";
 
-import { bankActions } from "@/constants/mocks/mocks";
+import { useBank } from "@/components/hooks/useBank";
 import BankFilter from "./bank-filter";
 import BankTable from "./bank-table";
 
 const Banks = () => {
+  const { bankData } = useBank();
   return (
     <div className="flex flex-col gap-[1rem]">
       <div>
@@ -12,7 +13,7 @@ const Banks = () => {
       </div>
       <div>
         <BankTable
-          data={bankActions}
+          data={bankData}
           resetTable={() => console.log("reset table")}
           isLoading={false}
         />

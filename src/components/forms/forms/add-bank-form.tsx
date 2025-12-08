@@ -72,7 +72,7 @@ export default function AddBankForm({
                 setFieldValue("bankCode", option.value);
                 setFieldValue("codeDisplay", option.value);
               }}
-              error={errors.bankCode}
+              error={touched.bankCode ? errors.bankCode : undefined}
               // touched={touched.bankCode}
             />
 
@@ -94,7 +94,7 @@ export default function AddBankForm({
               placeholder="Enter email"
               required
               value={values.email}
-              error={errors.email}
+              error={touched.email ? errors.email : undefined}
               // touched={touched.email}
               onChange={(e) => setFieldValue("email", e.target.value)}
             />
