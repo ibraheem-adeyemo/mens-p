@@ -12,7 +12,7 @@ const BankDetails = () => {
   const [infoTab, setInfoTab] = useState<1 | 2>(1);
   const TabHeader = () => {
     return (
-      <div className="flex gap-[2rem]">
+      <div className="flex gap-[2rem] cursor-pointer">
         <div
           className={`text-text-primary pb-3 ${infoTab === 1 ? "border-b-3 border-button-primary-fill-enabled font-bold" : ""}`}
           onClick={() => setInfoTab(1)}

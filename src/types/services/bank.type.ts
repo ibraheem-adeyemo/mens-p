@@ -36,7 +36,7 @@ export type BankActivityResponse = {
   action: string;
 };
 
-type StatusType = "Active" | "Inactive" | "Suspended";
+type StatusType = "Active" | "Inactive" | "Suspended" | string;
 
 export type MerchantDetail = {
   name: string;

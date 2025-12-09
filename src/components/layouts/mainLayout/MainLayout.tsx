@@ -5,10 +5,16 @@ import { Sidebar } from "../sidebar/index";
 import { useState } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
+import { useBackButton } from "@/components/contexts/back-button-context";
+import { useRouter } from "next/navigation";
+import { BackIcon } from "@/assets/icons/dashboardIcons";
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { theme } = useTheme();
+
+  const { hasBackButton } = useBackButton();
+  const router = useRouter();
 
   return (
     <div className="min-h-screen flex text-gray-900">
@@ -37,7 +43,16 @@ const MainLayout = ({ children }: { children: React.ReactNode }) => {
         <Header toggleSidebar={() => setSidebarOpen((s) => !s)} />
         {/* <Navbar toggleSidebar={() => setSidebarOpen((s) => !s)} /> */}
         {/* Main content area */}
-
+        {hasBackButton && (
+          <div className="px-6 py-2 border-b-1 border-input-fill-disabled">
+            <button
+              className="text-primary-blue-200 cursor-pointer"
+              onClick={() => router.back()}
+            >
+              <BackIcon />
+            </button>
+          </div>
+        )}
         <main className="flex-1 px-6 py-6 text-text-primary bg-surface-secondary">
           {children}
         </main>

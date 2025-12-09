@@ -1,20 +1,15 @@
 "use client";
 import BankDetails from "@/components/dasboard/banks/bank-details";
-import { useRouter } from "next/navigation";
-import { BackIcon } from "@/assets/icons/dashboardIcons";
+import { useBackButton } from "@/components/contexts/back-button-context";
+import React, { useEffect } from "react";
 
 const page = () => {
-  const router = useRouter();
+  const { showBackButton } = useBackButton();
+  useEffect(() => {
+    showBackButton();
+  }, []);
   return (
     <div>
-      <div>
-        <button
-          className="text-primary-blue-200 cursor-pointer"
-          onClick={() => router.back()}
-        >
-          <BackIcon />{" "}
-        </button>
-      </div>
       <BankDetails />
     </div>
   );
