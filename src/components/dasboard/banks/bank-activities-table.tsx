@@ -9,7 +9,7 @@ const BankActivitiesTable = ({
   resetTable,
   isLoading,
 }: {
-  data: [];
+  data: BankActivityResponse;
   isLoading: boolean;
   resetTable: () => void;
 }) => {

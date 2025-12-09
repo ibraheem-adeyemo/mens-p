@@ -15,6 +15,7 @@ interface ConfirmationModalProps {
   onConfirm: () => void;
   onCancel?: () => void;
   confirmButtondisabled?: boolean;
+  hasAcancelBtn?: boolean;
 }
 
 const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
@@ -28,6 +29,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   confirmButtondisabled = false,
   confirmButtonClassName = "text-button-primary-label-all",
   cancelButtonClassName = "text-text-primary bg-white dark:bg-transparent",
+  hasAcancelBtn = true,
   onConfirm,
   onCancel,
 }) => {
@@ -50,12 +52,14 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
         </div>
 
         <div className="dark:bg-surface-primary flex justify-end gap-3 border-t border-neutral-300 bg-neutral-200 p-4 dark:border-[#33353A]">
-          <Button
-            text={cancelText}
-            onClick={renderCancelFunc}
-            className={`${baseButtonClasses} ${cancelButtonClassName}`}
-            disabled={loading}
-          />
+          {hasAcancelBtn && (
+            <Button
+              text={cancelText}
+              onClick={renderCancelFunc}
+              className={`${baseButtonClasses} ${cancelButtonClassName}`}
+              disabled={loading}
+            />
+          )}
           <Button
             text={confirmText}
             onClick={onConfirm}

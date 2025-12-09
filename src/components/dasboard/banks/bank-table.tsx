@@ -10,6 +10,9 @@ import OptionsDropdown from "@/components/ui/dropdown/options-dropdown";
 import ConfirmationModal from "@/components/ui/modals/confirmation-modal";
 import AddBankForm from "@/components/forms/forms/add-bank-form";
 import { useConfirmationDialog } from "@/components/hooks/useConfirmationDialog";
+import { useRouter } from "next/navigation";
+import { Routes } from "@/constants/routes";
+import SuspendBankForm from "@/components/forms/forms/suspend-bank-form";
 
 const BankTable = ({
   data,
@@ -20,12 +23,19 @@ const BankTable = ({
   isLoading: boolean;
   resetTable: () => void;
 }) => {
-  const { open, setOpen, dialogueFormCanBeSubmitted, setDialogueFormStatus } =
-    useConfirmationDialog({
-      handleClose: () => console.log("close"),
-    });
+  const [openSuspendBankModal, setOpenSuspendBankModal] = useState(false);
 
-  console.log(dialogueFormCanBeSubmitted);
+  const [dialogueFormCanBeSubmitted, setDialogueFormCanBeSubmitted] =
+    useState<boolean>(false);
+  const setDialogueFormStatus = (status: boolean) => {
+    setDialogueFormCanBeSubmitted(status);
+  };
+
+  const { open, setOpen } = useConfirmationDialog({
+    handleClose: () => console.log("close"),
+  });
+
+  const router = useRouter();
 
   const [openBankId, setOpenBankId] = useState<number | null>();
   const columns: ColumnDef<BankActionResponse>[] = [
@@ -81,11 +91,12 @@ const BankTable = ({
             items={[
               {
                 label: "View details ",
-                onClick: () => console.log("view details"),
+                onClick: () => router.push(`${Routes.banks}/${id}`),
               },
               {
                 label: "Suspend Bank",
                 onClick: () => {
+                  setOpenSuspendBankModal(true);
                   console.log("suspend bank");
                 },
               },
@@ -106,6 +117,24 @@ const BankTable = ({
         confirmButtondisabled={!dialogueFormCanBeSubmitted}
         handleClose={() => setOpen(false)}
         onConfirm={() => console.log("confirmed")}
+      />
+      <ConfirmationModal
+        title="Suspend Bank"
+        message={
+          <SuspendBankForm
+            bank={data[0]}
+            onSubmit={() => console.log("Hi")}
+            setDialogueFormStatus={setDialogueFormStatus}
+          />
+        }
+        open={openSuspendBankModal}
+        // confirmText="Add Bank"
+        confirmButtondisabled={!dialogueFormCanBeSubmitted}
+        handleClose={() => setOpenSuspendBankModal(false)}
+        onConfirm={() => console.log("confirmed")}
+        confirmButtonClassName="bg-primary-red-400"
+        confirmText="Yes, Proceed"
+        cancelButtonClassName="bg-transparent text-primary-blue-200"
       />
       <DataTable
         columns={columns}

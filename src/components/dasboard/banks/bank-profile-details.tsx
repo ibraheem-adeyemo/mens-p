@@ -71,7 +71,7 @@ export const BankProfileCard = ({ data }: { data: BankDataDetail }) => {
         <>
           <div className="flex justify-center mb-4">
             <Image
-              src={data.logo}
+              src={data?.logo}
               width={60}
               height={60}
               alt="bank logo"
