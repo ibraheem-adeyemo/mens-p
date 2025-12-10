@@ -37,7 +37,7 @@ const BankTable = ({
 
   const router = useRouter();
 
-  const [openBankId, setOpenBankId] = useState<number | null>();
+  const [openBankId, setOpenBankId] = useState<number | string | null>();
   const columns: ColumnDef<BankActionResponse>[] = [
     {
       accessorKey: "bankName",
