@@ -20,7 +20,7 @@ export const bankStatusData = [
   },
 ];
 
-export const bankData: BankDataDetail = {
+export const bankDetail: BankDataDetail = {
   logo: "/images/logos/first-bank-logo.jpg",
   name: "First Bank Bank",
   email: "info@dstvnigeria.com",
@@ -37,6 +37,7 @@ export const bankActions: BankActionResponse[] = [
     bankName: "First Bank Nigeria",
     code: "011",
     apiStatus: "Connected",
+    email: "info@dstvnigeria.com",
     merchants: 245,
     lastActive: "2025-07-01 10:15 AM",
     status: "Active",
@@ -46,6 +47,7 @@ export const bankActions: BankActionResponse[] = [
     bankName: "GTBank",
     code: "058",
     apiStatus: "Connected",
+    email: "info@dstvnigeria.com",
     merchants: 310,
     lastActive: "2025-07-02 09:34 AM",
     status: "Active",
@@ -55,6 +57,7 @@ export const bankActions: BankActionResponse[] = [
     bankName: "Access Bank",
     code: "044",
     apiStatus: "Down",
+    email: "info@dstvnigeria.com",
     merchants: 198,
     lastActive: "2025-06-29 07:22 PM",
     status: "Suspended",
@@ -64,6 +67,7 @@ export const bankActions: BankActionResponse[] = [
     bankName: "UBA",
     code: "033",
     apiStatus: "Connected",
+    email: "info@dstvnigeria.com",
     merchants: 278,
     lastActive: "2025-07-01 05:12 PM",
     status: "Active",
@@ -73,6 +77,7 @@ export const bankActions: BankActionResponse[] = [
     bankName: "Zenith Bank",
     code: "057",
     apiStatus: "Maintenance",
+    email: "info@dstvnigeria.com",
     merchants: 150,
     lastActive: "2025-06-30 01:48 PM",
     status: "Suspended",
@@ -82,13 +87,14 @@ export const bankActions: BankActionResponse[] = [
     bankName: "Wema Bank",
     code: "035",
     apiStatus: "Connected",
+    email: "info@dstvnigeria.com",
     merchants: 90,
     lastActive: "2025-07-02 11:20 AM",
     status: "Active",
   },
 ];
 
-export const bankMerchants: BankMarchantResponse[] = [
+export const bankMerchantsData: BankMarchantResponse[] = [
   {
     id: 1,
     merchantName: "Adeyemo Stores",
@@ -177,3 +183,19 @@ export const bankActivities: BankActivityResponse[] = [
     action: "API error from Zenith Bank - Timeout",
   },
 ];
+
+export const merchantDetail = {
+  name: "DSTV Nigeria",
+  category: "Entertainment",
+  email: "info@dstvnigeria.com",
+  merchantId: "SR-1235",
+  rcTin: "SR-1235",
+  status: "Active",
+  linkedBanks: [
+    "Optimus Prime Bank - 044",
+    "First Bank - 058",
+    "Zenith Bank - 052",
+    "Zenith Bank - 052",
+    "Zenith Bank - 052",
+  ],
+};

@@ -34,7 +34,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
           placeholder={placeholder}
           preAppend={<SearchIcon className="!text-text-secondary" />}
           onChange={onChange}
-          className="bg-input-fill-enabled text-text-secondary !py-4.5"
+          className="bg-input-fill-enabled text-text-secondary !py-4.5 !h-[55px]"
         />
       </div>
       <div className="self-end">

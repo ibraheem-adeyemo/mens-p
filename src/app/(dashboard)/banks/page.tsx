@@ -1,7 +1,15 @@
+"use client";
+
 import Banks from "@/components/dasboard/banks";
-import React from "react";
+import { useBackButton } from "@/components/contexts/back-button-context";
+import React, { useEffect } from "react";
 
 const page = () => {
+  const { hideBackButton } = useBackButton();
+  useEffect(() => {
+    hideBackButton();
+  }, []);
+
   return (
     <div>
       <Banks />

@@ -2,15 +2,17 @@
 import React, { useState } from "react";
 import BankFilter from "./bank-filter";
 import { BankProfileCard } from "./bank-profile-details";
-import { bankData } from "@/constants/mocks/mocks";
 import BankMarchantTable from "./bank-marchant-table";
 import BankActivitiesTable from "./bank-activities-table";
+import { useBank } from "@/components/hooks/useBank";
 
 const BankDetails = () => {
+  const { bankDetail, bankActivities, bankMerchants } = useBank();
+
   const [infoTab, setInfoTab] = useState<1 | 2>(1);
   const TabHeader = () => {
     return (
-      <div className="flex gap-[2rem]">
+      <div className="flex gap-[2rem] cursor-pointer">
         <div
           className={`text-text-primary pb-3 ${infoTab === 1 ? "border-b-3 border-button-primary-fill-enabled font-bold" : ""}`}
           onClick={() => setInfoTab(1)}
@@ -34,14 +36,14 @@ const BankDetails = () => {
         <div>
           {infoTab === 1 && (
             <BankMarchantTable
-              data={[]}
+              data={bankMerchants}
               resetTable={() => console.log("reset table")}
               isLoading={false}
             />
           )}
           {infoTab === 2 && (
             <BankActivitiesTable
-              data={[]}
+              data={bankActivities}
               resetTable={() => console.log("reset table")}
               isLoading={false}
             />
@@ -49,7 +51,7 @@ const BankDetails = () => {
         </div>
       </div>
       <div className="w-full md:w-1/4">
-        <BankProfileCard data={bankData} />
+        {bankDetail && <BankProfileCard data={bankDetail} />}
       </div>
     </div>
   );

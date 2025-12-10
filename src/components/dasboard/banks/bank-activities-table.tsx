@@ -2,18 +2,18 @@
 import DataTable from "@/components/ui/table/data-table";
 import { ColumnDef } from "@tanstack/react-table";
 import React from "react";
-import { BankActivityResponse } from "@/types/services/bank.type";
+import { BankActionResponse } from "@/types/services/bank.type";
 
 const BankActivitiesTable = ({
   data,
   resetTable,
   isLoading,
 }: {
-  data: [];
+  data: BankActionResponse[];
   isLoading: boolean;
   resetTable: () => void;
 }) => {
-  const columns: ColumnDef<BankActivityResponse>[] = [
+  const columns: ColumnDef<BankActionResponse>[] = [
     {
       accessorKey: "date",
       header: "Date & Time",
