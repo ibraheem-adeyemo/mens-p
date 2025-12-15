@@ -136,7 +136,7 @@ export interface SelectFieldProps extends BaseSelectFieldProps {
   id: string;
   name?: string;
   placeholder: string;
-  options: OptionProp[];
+  options: readonly OptionProp[];
   isMulti?: boolean;
   isSearchable?: boolean;
   searchPlaceholder?: string;

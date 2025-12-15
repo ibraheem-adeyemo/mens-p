@@ -163,7 +163,7 @@ const SelectField = ({
     setSearchValue(e.target.value);
   };
 
-  const getOptions = (): OptionProp[] => {
+  const getOptions = (): readonly OptionProp[] => {
     if (!searchValue) {
       return options;
     }
