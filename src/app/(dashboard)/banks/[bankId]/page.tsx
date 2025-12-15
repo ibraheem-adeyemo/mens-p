@@ -1,5 +1,5 @@
 "use client";
-import BankDetails from "@/components/dasboard/banks/bank-details";
+import BankDetails from "@/components/dashboard/banks/bank-details";
 import { useBackButton } from "@/components/contexts/back-button-context";
 import React, { useEffect } from "react";
 

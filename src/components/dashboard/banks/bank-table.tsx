@@ -2,7 +2,7 @@
 import DataTable from "@/components/ui/table/data-table";
 import { ColumnDef } from "@tanstack/react-table";
 import React, { useState } from "react";
-
+import { useAlert } from "@/components/hooks/useAlert";
 import StatusPill from "@/components/ui/table/status-pill";
 
 import { BankActionResponse } from "@/types/services/bank.type";
@@ -36,8 +36,13 @@ const BankTable = ({
   });
 
   const router = useRouter();
-
+  const { showSuccess } = useAlert();
   const [openBankId, setOpenBankId] = useState<number | string | null>();
+
+  showSuccess(
+    "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now.",
+  );
+
   const columns: ColumnDef<BankActionResponse>[] = [
     {
       accessorKey: "bankName",
@@ -90,7 +95,7 @@ const BankTable = ({
             toggleOpen={() => setOpenBankId(isOpen ? null : id)}
             items={[
               {
-                label: "View details ",
+                label: "View details",
                 onClick: () => router.push(`${Routes.banks}/${id}`),
               },
               {
