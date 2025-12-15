@@ -1,7 +1,20 @@
-import React from "react";
+"use client";
+
+import Banks from "@/components/dashboard/banks";
+import { useBackButton } from "@/components/contexts/back-button-context";
+import React, { useEffect } from "react";
 
 const page = () => {
-  return <div>Merchants page</div>;
+  const { hideBackButton } = useBackButton();
+  useEffect(() => {
+    hideBackButton();
+  }, []);
+
+  return (
+    <div>
+      <Banks />
+    </div>
+  );
 };
 
 export default page;

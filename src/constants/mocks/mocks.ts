@@ -20,6 +20,21 @@ export const bankStatusData = [
   },
 ];
 
+export const bankListData = [
+  {
+    label: "All",
+    value: "All",
+  },
+  {
+    label: "First bank",
+    value: "first bank",
+  },
+  {
+    label: "GTB",
+    value: "gtb",
+  },
+] as const;
+
 export const bankDetail: BankDataDetail = {
   logo: "/images/logos/first-bank-logo.jpg",
   name: "First Bank Bank",
