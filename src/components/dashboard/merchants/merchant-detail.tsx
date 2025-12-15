@@ -5,7 +5,6 @@ import StatusPill from "@/components/ui/table/status-pill";
 import { merchantDetailsConfig } from "./merchant-details-config";
 import { MerchantDetail } from "@/types/services/bank.type";
 
-// components/BankPill.tsx
 export const BankPill = ({ label }: { label: string }) => {
   return (
     <span className="bg-gray-100 text-text-primary px-4 py-2 rounded-lg text-sm">
