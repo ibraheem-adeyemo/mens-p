@@ -3,7 +3,7 @@
 import { Provider } from "react-redux";
 import { store } from "@/redux/store";
 import { ThemeProvider } from "next-themes";
-import { AlertProvider } from "@/components/contexts/alert-context";
+import ReduxProvider from "@/redux/provider";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -13,9 +13,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       enableSystem
       disableTransitionOnChange
     >
-      <AlertProvider>
+      <ReduxProvider>
         <Provider store={store}>{children}</Provider>
-      </AlertProvider>
+      </ReduxProvider>
     </ThemeProvider>
   );
 }

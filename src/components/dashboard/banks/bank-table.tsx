@@ -1,8 +1,7 @@
 "use client";
 import DataTable from "@/components/ui/table/data-table";
 import { ColumnDef } from "@tanstack/react-table";
-import React, { useState } from "react";
-import { useAlert } from "@/components/hooks/useAlert";
+import React, { useState, useEffect } from "react";
 import StatusPill from "@/components/ui/table/status-pill";
 
 import { BankActionResponse } from "@/types/services/bank.type";
@@ -13,6 +12,7 @@ import { useConfirmationDialog } from "@/components/hooks/useConfirmationDialog"
 import { useRouter } from "next/navigation";
 import { Routes } from "@/constants/routes";
 import SuspendBankForm from "@/components/forms/forms/suspend-bank-form";
+import { useAlert } from "@/components/hooks/useAlert";
 
 const BankTable = ({
   data,
@@ -39,9 +39,11 @@ const BankTable = ({
   const { showSuccess } = useAlert();
   const [openBankId, setOpenBankId] = useState<number | string | null>();
 
-  showSuccess(
-    "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now.",
-  );
+  useEffect(() => {
+    showSuccess(
+      "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now.",
+    );
+  }, []);
 
   const columns: ColumnDef<BankActionResponse>[] = [
     {
