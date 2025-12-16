@@ -10,6 +10,7 @@ import {
   NotepadIcon,
   FileTextIcon,
 } from "@/assets/icons/dashboardIcons";
+import { Routes } from "@/constants/routes";
 import { FunctionComponent, SVGProps } from "react";
 
 export interface SubMenuItem {
@@ -27,17 +28,17 @@ export interface SidebarItem {
 export const superAdminSidebarData: SidebarItem[] = [
   {
     label: "Dashboard",
-    href: "/dashboard",
+    href: Routes.iswDashboard,
     icon: GridIcon,
   },
   {
     label: "Banks",
-    href: "/banks",
+    href: Routes.iswBanks,
     icon: BuildingIcon,
   },
   {
     label: "Merchants",
-    href: "/merchants",
+    href: Routes.iswMerchants,
     icon: IdCardIcon,
     // submenu: [
     //   {
@@ -52,17 +53,17 @@ export const superAdminSidebarData: SidebarItem[] = [
   },
   {
     label: "Dispute",
-    href: "/dispute",
+    href: Routes.iswDispute,
     icon: WarningIcon,
   },
   {
     label: "Users",
-    href: "/users",
+    href: Routes.iswUsers,
     icon: UserIcon,
   },
   {
     label: "Settings",
-    href: "/settings",
+    href: Routes.iswSettings,
     icon: GearIcon,
   },
 ];
@@ -70,27 +71,27 @@ export const superAdminSidebarData: SidebarItem[] = [
 export const bankAdminSidebarData: SidebarItem[] = [
   {
     label: "Dashboard",
-    href: "/dashboard",
+    href: Routes.bankDashboard,
     icon: GridIcon,
   },
   {
     label: "Merchant Directory",
-    href: "/merchant-directory",
+    href: Routes.bankMerchantDirectory,
     icon: IdCardIcon,
   },
   {
     label: "Request Management ",
-    href: "/request-management ",
+    href: Routes.bankRequestManagement,
     icon: NotepadIcon,
   },
   {
     label: "Disputes Management",
-    href: "/dispute-management",
+    href: Routes.bankDisputesManagement,
     icon: WarningIcon,
   },
   {
     label: "Settings",
-    href: "/settings",
+    href: Routes.bankSettings,
     icon: GearIcon,
   },
 ];
@@ -98,27 +99,27 @@ export const bankAdminSidebarData: SidebarItem[] = [
 export const merchantAdminSidebarData: SidebarItem[] = [
   {
     label: "Dashboard",
-    href: "/dashboard",
+    href: Routes.merchantDashboard,
     icon: GridIcon,
   },
   {
     label: "Request Management",
-    href: "/request-management",
+    href: Routes.merchantRequestManagement,
     icon: NotepadIcon,
   },
   {
     label: "Dispute Management",
-    href: "/dispute-management",
+    href: Routes.merchantDisputeManagement,
     icon: WarningIcon,
   },
   {
     label: "Report & Reconciliation",
-    href: "/report-and-reconciliation",
+    href: Routes.merchantReportAndReconciliation,
     icon: FileTextIcon,
   },
   {
     label: "Settings",
-    href: "/settings",
+    href: Routes.merchantSettings,
     icon: GearIcon,
   },
 ];

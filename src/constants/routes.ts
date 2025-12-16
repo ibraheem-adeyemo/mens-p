@@ -26,6 +26,7 @@ export enum Routes {
   bankDisputesManagement = "/bank/disputes-management",
   bankMerchantDirectory = "/bank/merchant-directory",
   bankRequestManagement = "/bank/request-management",
+  bankSettings = "/bank/settings",
 
   // Merchant Admin routes
   merchantLogin = "/auth/merchant/login",
@@ -34,8 +35,10 @@ export enum Routes {
   merchantResetPasswordSuccessful = "/auth/merchant/reset-password-successful",
   merchantWelcome = "/auth/merchant/welcome",
   merchantDashboard = "/merchant/dashboard",
+  merchantReportAndReconciliation = "/merchant/report-and-reconciliation",
   merchantDisputeManagement = "/merchant/dispute-management",
   merchantRequestManagement = "/merchant/request-management",
+  merchantSettings = "/merchant/settings",
 
   // Deprecated - kept for backwards compatibility
   banks = "/banks",

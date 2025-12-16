@@ -31,7 +31,10 @@ export const SuperAdminSidebar = () => {
 export const BankAdminSidebar = () => {
   return (
     <aside className="w-70 bg-neutral-bg stick text-text-primary h-screen border-r border-input-fill-disabled left-0 top-0 flex flex-col">
-      <SidebarLogo logoUrl="" logoAlt="" />
+      <SidebarLogo
+        logoUrl="/images/logos/demo-logo.svg"
+        logoAlt="bank admin logo"
+      />
 
       <nav className="flex-1 overflow-y-auto p-4">
         <ul className="space-y-1">
@@ -47,7 +50,10 @@ export const BankAdminSidebar = () => {
 export const MerchantAdminSidebar = () => {
   return (
     <aside className="w-70 bg-neutral-bg stick text-text-primary h-screen border-r border-input-fill-disabled left-0 top-0 flex flex-col">
-      <SidebarLogo logoUrl="" logoAlt="" />
+      <SidebarLogo
+        logoUrl="/images/logos/demo-logo.svg"
+        logoAlt="merchant admin logo"
+      />
 
       <nav className="flex-1 overflow-y-auto p-4">
         <ul className="space-y-1">
