@@ -2,7 +2,7 @@
 import "@testing-library/jest-dom";
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import Layout from "@/app/auth/layout";
+import Layout from "@/app/auth/(super-admin)/layout";
 
 // Mock next-themes
 const mockUseTheme = jest.fn();

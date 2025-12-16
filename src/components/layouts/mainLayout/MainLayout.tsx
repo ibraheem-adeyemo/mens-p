@@ -1,20 +1,41 @@
 "use client";
 
 import Header from "../header/Header";
-import { Sidebar } from "../sidebar/index";
+import {
+  SuperAdminSidebar,
+  BankAdminSidebar,
+  MerchantAdminSidebar,
+} from "../sidebar/index";
 import { useState } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useBackButton } from "@/components/contexts/back-button-context";
 import { useRouter } from "next/navigation";
 import { BackIcon } from "@/assets/icons/dashboardIcons";
+import { useAuth } from "@/components/hooks/useAuth";
+import { UserRole } from "@/types/roles";
 
 const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const { role, user, isAuthenticated } = useAuth();
   const { theme } = useTheme();
 
   const { hasBackButton } = useBackButton();
   const router = useRouter();
+
+  const Sidebar = () => {
+    switch (role) {
+      case UserRole.SUPER_ADMIN:
+        return <SuperAdminSidebar />;
+      case UserRole.BANK_ADMIN:
+        return <BankAdminSidebar />;
+      case UserRole.MERCHANT_ADMIN:
+        return <MerchantAdminSidebar />;
+      default:
+        return <SuperAdminSidebar />;
+    }
+  };
 
   return (
     <div className="min-h-screen flex text-gray-900">

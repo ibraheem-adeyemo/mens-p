@@ -1,14 +1,37 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
 // import { baseApi as api } from '../services/base-api';
-import storage from "redux-persist/lib/storage";
+import createWebStorage from "redux-persist/lib/storage/createWebStorage";
 import { persistStore } from "redux-persist";
 import { persistReducer } from "redux-persist";
 import tableSlice from "./slices/table/tableSlice";
 import crudSlice from "./slices/crud/crudSlice";
+import authSlice from "./slices/auth.slice";
+
+// Create a noop storage for SSR
+const createNoopStorage = () => {
+  return {
+    getItem(_key: string) {
+      return Promise.resolve(null);
+    },
+    setItem(_key: string, value: any) {
+      return Promise.resolve(value);
+    },
+    removeItem(_key: string) {
+      return Promise.resolve();
+    },
+  };
+};
+
+// Use client-side storage only when window is available
+const storage =
+  typeof window !== "undefined"
+    ? createWebStorage("local")
+    : createNoopStorage();
 
 const rootReducer = combineReducers({
   table: tableSlice,
   crud: crudSlice,
+  auth: authSlice,
   //   [api.reducerPath]: api.reducer,
 });
 

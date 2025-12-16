@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import LoginPage from "@/app/auth/login/page";
+import LoginPage from "@/app/auth/(super-admin)/login/page";
 import React from "react";
 
 // Mock the child components and icons

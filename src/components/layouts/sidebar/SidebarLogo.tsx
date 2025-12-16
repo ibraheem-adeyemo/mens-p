@@ -2,16 +2,17 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const SidebarLogo = () => {
+const SidebarLogo = ({
+  logoUrl,
+  logoAlt,
+}: {
+  logoUrl: string;
+  logoAlt: string;
+}) => {
   return (
     <div className="flex h-[5rem] items-center justify-center py-6 text-text-primary border-b-1 border-input-fill-disabled">
       <Link href="/" className="flex items-center space-x-2">
-        <Image
-          src="/images/logos/demo-logo.svg"
-          alt="company's name Logo"
-          width={170}
-          height={40}
-        />
+        <Image src={logoUrl} alt={logoAlt} width={170} height={40} />
       </Link>
     </div>
   );

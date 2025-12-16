@@ -1,3 +1,9 @@
+export enum UserRole {
+  SUPER_ADMIN = "SUPER_ADMIN",
+  BANK_ADMIN = "BANK_ADMIN",
+  MERCHANT_ADMIN = "MERCHANT_ADMIN",
+}
+
 export interface PermittedUser {
   firstName: string;
   lastName: string;

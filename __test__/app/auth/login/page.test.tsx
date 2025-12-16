@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import LoginPage from "@/app/auth/login/page";
+import LoginPage from "@/app/auth/(super-admin)/login/page";
 
 // --- Mock LoginForm to isolate LoginPage ---
 jest.mock("@/components/forms/forms/LoginForm", () => ({

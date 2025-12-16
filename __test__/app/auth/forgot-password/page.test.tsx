@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom";
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import ForgotPasswordPage from "@/app/auth/forgot-password/page";
+import ForgotPasswordPage from "@/app/auth/(super-admin)/forgot-password/page";
 
 // Mock the EmailSent component
 jest.mock("@/components/forms/forms/EmailSent", () => ({

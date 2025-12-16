@@ -7,7 +7,8 @@ const Home = () => {
   const router = useRouter();
 
   useEffect(() => {
-    router.push(Routes.login);
+    // Default to ISW (Super Admin) login
+    router.push(Routes.iswLogin);
   });
 
   return <div className="block"></div>;
