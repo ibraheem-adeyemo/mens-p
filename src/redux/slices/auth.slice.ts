@@ -1,37 +1,3 @@
-// // redux/slices/auth.slice.ts
-// import { createSlice } from "@reduxjs/toolkit";
-
-// interface AuthState {
-//   isAuthenticated: boolean;
-//   role: "SUPER_ADMIN" | "BANK_ADMIN" | "MERCHANT_ADMIN" | null;
-//   token: string | null;
-// }
-
-// const initialState: AuthState = {
-//   isAuthenticated: false,
-//   role: null,
-//   token: null,
-// };
-
-// const authSlice = createSlice({
-//   name: "auth",
-//   initialState,
-//   reducers: {
-//     loginSuccess(state, action) {
-//       state.isAuthenticated = true;
-//       state.role = action.payload.role;
-//       state.token = action.payload.token;
-//     },
-//     logout(state) {
-//       return initialState;
-//     },
-//   },
-// });
-
-// export const { loginSuccess, logout } = authSlice.actions;
-// export default authSlice.reducer;
-
-// src/lib/redux/slices/authSlice.ts
 import { getMockUserByRole, mockAuthTokens } from "@/constants/mocks/mocks";
 import { UserRole } from "@/types/roles";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
