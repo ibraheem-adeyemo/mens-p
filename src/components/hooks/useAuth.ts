@@ -3,7 +3,11 @@
 
 import { useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { ROLE_PORTAL_ROOT, getDashboardPath } from "@/lib/auth/roleRoutes";
+import {
+  ROLE_LOGIN_PATH,
+  ROLE_PORTAL_ROOT,
+  getDashboardPath,
+} from "@/lib/auth/roleRoutes";
 import { useAppDispatch, useAppSelector } from "./reduxHooks";
 import { rehydrateAuth } from "@/redux/slices/auth.slice";
 import { UserRole } from "@/types/roles";
@@ -34,7 +38,18 @@ export const useAuth = (options?: UseAuthOptions) => {
 
     // Middleware should already handle this — UX fallback only
     if (!isAuthenticated || !user) {
-      router.replace("/login");
+      // Determine login page based on current portal being accessed
+      let loginPath = "/auth/isw/login"; // Default to ISW login
+
+      if (pathname.startsWith("/merchant")) {
+        loginPath = ROLE_LOGIN_PATH.MERCHANT_ADMIN;
+      } else if (pathname.startsWith("/bank")) {
+        loginPath = ROLE_LOGIN_PATH.BANK_ADMIN;
+      } else if (pathname.startsWith("/isw")) {
+        loginPath = ROLE_LOGIN_PATH.SUPER_ADMIN;
+      }
+
+      router.replace(loginPath);
       return;
     }
 

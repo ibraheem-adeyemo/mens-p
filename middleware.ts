@@ -1,4 +1,5 @@
 // middleware.ts (root)
+import { ROLE_LOGIN_PATH } from "@/lib/auth/roleRoutes";
 import { UserRole } from "@/types/roles";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
@@ -9,17 +10,11 @@ const ROLE_ROOT: Record<UserRole, string> = {
   MERCHANT_ADMIN: "/merchant",
 };
 
-const ROLE_LOGIN: Record<UserRole, string> = {
-  SUPER_ADMIN: "/auth/isw/login",
-  BANK_ADMIN: "/auth/bank/login",
-  MERCHANT_ADMIN: "/auth/merchant/login",
-};
-
 // Map portal paths to their respective login pages
 const PORTAL_TO_LOGIN: Record<string, string> = {
-  "/isw": "/auth/isw/login",
-  "/bank": "/auth/bank/login",
-  "/merchant": "/auth/merchant/login",
+  "/isw": ROLE_LOGIN_PATH.SUPER_ADMIN,
+  "/bank": ROLE_LOGIN_PATH.BANK_ADMIN,
+  "/merchant": ROLE_LOGIN_PATH.MERCHANT_ADMIN,
 };
 
 export function middleware(request: NextRequest) {
