@@ -3,7 +3,7 @@ import LoginPage from "@/app/auth/login/page";
 import React from "react";
 
 // Mock the child components and icons
-jest.mock("@/components/forms/forms/WelcomeBackForm", () => ({
+jest.mock("@/components/forms/forms/welcome-back-form", () => ({
   __esModule: true, // mark as ES module
   default: () => <div data-testid="welcome-back-form" />,
 }));
