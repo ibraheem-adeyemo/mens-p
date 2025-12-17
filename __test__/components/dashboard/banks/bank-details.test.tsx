@@ -3,7 +3,7 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import BankDetails from "@/components/dashboard/banks/bank-details";
+import BankDetails from "@/components/dashboard/isw/banks/bank-details";
 import { BankDataDetail } from "@/types/services/bank.type";
 
 // Mock dependencies

@@ -7,7 +7,7 @@ import {
   StatusBadge,
   MetricItem,
   BankProfileCard,
-} from "@/components/dashboard/banks/bank-profile-details";
+} from "@/components/dashboard/isw/banks/bank-profile-details";
 import { BankDataDetail } from "@/types/services/bank.type";
 
 // Mock Next.js Image component

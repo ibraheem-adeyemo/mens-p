@@ -2,7 +2,7 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import BankFilter from "@/components/dashboard/banks/bank-filter";
+import BankFilter from "@/components/dashboard/isw/banks/bank-filter";
 
 // Mock dependencies
 jest.mock("@/components/hooks/useBank", () => ({

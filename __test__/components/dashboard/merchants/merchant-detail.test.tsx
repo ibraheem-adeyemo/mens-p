@@ -5,7 +5,7 @@ import "@testing-library/jest-dom";
 import MerchantDetails, {
   BankPill,
   MerchantDetailItem,
-} from "@/components/dashboard/merchants/merchant-detail";
+} from "@/components/dashboard/isw/merchants/merchant-detail";
 import { MerchantDetail } from "@/types/services/bank.type";
 
 // Mock dependencies

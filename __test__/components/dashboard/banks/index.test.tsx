@@ -1,7 +1,7 @@
 import React from "react";
 import { render } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import * as BankComponents from "@/components/dashboard/banks";
+import * as BankComponents from "@/components/dashboard/isw/banks";
 
 describe("Bank Components Index", () => {
   describe("Module Exports", () => {

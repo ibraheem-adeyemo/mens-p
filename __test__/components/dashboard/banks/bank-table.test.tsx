@@ -2,7 +2,7 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import BankTable from "@/components/dashboard/banks/bank-table";
+import BankTable from "@/components/dashboard/isw/banks/bank-table";
 import { useRouter } from "next/navigation";
 import { Routes } from "@/constants/routes";
 

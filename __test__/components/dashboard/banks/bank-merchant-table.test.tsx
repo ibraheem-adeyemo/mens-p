@@ -2,7 +2,7 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import BankMerchantTable from "@/components/dashboard/banks/bank-marchant-table";
+import BankMerchantTable from "@/components/dashboard/isw/banks/bank-marchant-table";
 import { BankMarchantResponse } from "@/types/services/bank.type";
 
 // Mock dependencies
