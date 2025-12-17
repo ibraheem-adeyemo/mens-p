@@ -122,7 +122,7 @@ const StatusPill: React.FC<StatusPillProps> = ({ text, isLoading }) => {
         styles.bg,
         styles.text,
         styles.border,
-        "flex w-fit max-w-[200px] items-center justify-center rounded-lg border px-3 py-1 text-sm font-medium",
+        "flex w-fit max-w-[200px] items-center justify-center rounded-lg border px-3 py-1 text-sm font-medium"
       )}
     >
       <span className={clsx(styles.dot, "mr-4 h-2 w-2 rounded-full")}></span>

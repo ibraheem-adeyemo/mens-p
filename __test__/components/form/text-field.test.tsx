@@ -5,7 +5,7 @@ import { InputLabel } from "@/components/forms/input-label";
 
 // Mock children components
 jest.mock("@/components/forms/custom-input", () =>
-  jest.fn(() => <input data-testid="mock-custom-input" />),
+  jest.fn(() => <input data-testid="mock-custom-input" />)
 );
 
 jest.mock("@/components/forms/input-label", () => ({
@@ -13,7 +13,7 @@ jest.mock("@/components/forms/input-label", () => ({
 }));
 
 jest.mock("@/components/forms/field-error", () =>
-  jest.fn(({ message }) => <div data-testid="mock-field-error">{message}</div>),
+  jest.fn(({ message }) => <div data-testid="mock-field-error">{message}</div>)
 );
 
 const baseProps = {
@@ -42,7 +42,7 @@ describe("TextField Component", () => {
         htmlFor: "test-field",
         hasRequiredStar: true,
       }),
-      expect.anything(),
+      expect.anything()
     );
   });
 
@@ -54,7 +54,7 @@ describe("TextField Component", () => {
         id: "test-field",
         placeholder: "Enter name",
       }),
-      {},
+      {}
     );
   });
 
@@ -84,7 +84,7 @@ describe("TextField Component", () => {
       <TextField
         {...baseProps}
         messageType={{ type: "error", message: "Error occurred" }}
-      />,
+      />
     );
     expect(screen.getByTestId("mock-field-error")).toBeInTheDocument();
     expect(screen.getByText("Error occurred")).toBeInTheDocument();
@@ -95,7 +95,7 @@ describe("TextField Component", () => {
       <TextField
         {...baseProps}
         messageType={{ type: "success", message: "All good!" }}
-      />,
+      />
     );
 
     // FieldError should NOT be used
@@ -110,7 +110,7 @@ describe("TextField Component", () => {
         {...baseProps}
         isLoading
         messageType={{ type: "error", message: "Loading error" }}
-      />,
+      />
     );
     expect(screen.queryByText("Loading error")).not.toBeInTheDocument();
     expect(screen.queryByTestId("mock-field-error")).not.toBeInTheDocument();
@@ -127,7 +127,7 @@ describe("TextField Component", () => {
         preAppend: expect.anything(),
         postAppend: expect.anything(),
       }),
-      expect.anything(),
+      expect.anything()
     );
 
     // Inspect the *actual* props
@@ -147,7 +147,7 @@ describe("TextField Component", () => {
       <TextField
         {...baseProps}
         messageType={{ type: "success", message: "Done" }}
-      />,
+      />
     );
 
     const messageBlock = getByTestId("textfield-message");
@@ -160,7 +160,7 @@ describe("TextField Component", () => {
       <TextField
         {...baseProps}
         messageType={{ type: "error", message: "Some error" }}
-      />,
+      />
     );
 
     const messageBlock = getByTestId("textfield-message");

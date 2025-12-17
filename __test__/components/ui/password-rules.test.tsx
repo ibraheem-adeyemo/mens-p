@@ -95,7 +95,7 @@ describe("PasswordRules component", () => {
 
     const divs = screen
       .getAllByText(
-        /1 number|8 characters|1 lowercase|1 uppercase|1 special|Password match/,
+        /1 number|8 characters|1 lowercase|1 uppercase|1 special|Password match/
       )
       .map((el) => el.parentElement);
 

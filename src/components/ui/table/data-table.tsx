@@ -120,7 +120,7 @@ function DataTable<T>({
                       "mb-[-3px] inline-block transition-transform duration-300",
                       {
                         "rotate-[-90deg]": isRotating,
-                      },
+                      }
                     )}
                   >
                     <RefreshIcon className="text-pop-blue" />

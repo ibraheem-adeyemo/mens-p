@@ -145,7 +145,7 @@ describe("useAuthForm Hook", () => {
     expect(consoleErrorSpy).toHaveBeenCalledWith("Passwords do not match");
     expect(consoleLogSpy).not.toHaveBeenCalledWith(
       "SIGNUP DATA:",
-      expect.anything(),
+      expect.anything()
     );
   });
 });

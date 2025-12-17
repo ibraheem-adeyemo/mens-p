@@ -146,7 +146,7 @@ describe("BankDetails Component", () => {
       render(<BankDetails />);
       expect(screen.getByTestId("bank-merchant-table")).toBeInTheDocument();
       expect(
-        screen.queryByTestId("bank-activities-table"),
+        screen.queryByTestId("bank-activities-table")
       ).not.toBeInTheDocument();
     });
 
@@ -166,7 +166,7 @@ describe("BankDetails Component", () => {
 
       expect(screen.getByTestId("bank-activities-table")).toBeInTheDocument();
       expect(
-        screen.queryByTestId("bank-merchant-table"),
+        screen.queryByTestId("bank-merchant-table")
       ).not.toBeInTheDocument();
     });
 
@@ -194,7 +194,7 @@ describe("BankDetails Component", () => {
       fireEvent.click(merchantsTab);
       expect(screen.getByTestId("bank-merchant-table")).toBeInTheDocument();
       expect(
-        screen.queryByTestId("bank-activities-table"),
+        screen.queryByTestId("bank-activities-table")
       ).not.toBeInTheDocument();
     });
 
@@ -290,7 +290,7 @@ describe("BankDetails Component", () => {
     it("should pass isLoading false to BankMerchantTable", () => {
       render(<BankDetails />);
       expect(
-        screen.queryByText("Loading merchants..."),
+        screen.queryByText("Loading merchants...")
       ).not.toBeInTheDocument();
     });
 
@@ -343,7 +343,7 @@ describe("BankDetails Component", () => {
       fireEvent.click(activityTab);
 
       expect(
-        screen.queryByText("Loading activities..."),
+        screen.queryByText("Loading activities...")
       ).not.toBeInTheDocument();
     });
 

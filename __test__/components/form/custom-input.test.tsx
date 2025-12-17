@@ -164,7 +164,7 @@ describe("CustomInput Component", () => {
         {...baseProps}
         fieldHasBorder={true}
         borderStyling="border-blue-500"
-      />,
+      />
     );
 
     const wrapper = screen.getByTestId("custom-input");

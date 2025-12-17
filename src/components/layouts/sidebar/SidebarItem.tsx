@@ -24,7 +24,7 @@ const SidebarItem = ({ item }: { item: SidebarItemType }) => {
           "flex items-center w-full text-left px-2 py-3 my-2 rounded-lg transition cursor-pointer border-2",
           isActive
             ? "bg-[var(--active-blue-100)] text-[var(--active-blue-400)] border-[var(--active-blue-400)]"
-            : "text-text-secondary border-transparent hover:text-[var(--active-blue-400)] hover:bg-[var(--active-blue-100)]",
+            : "text-text-secondary border-transparent hover:text-[var(--active-blue-400)] hover:bg-[var(--active-blue-100)]"
         )}
       >
         <Icon className="mr-3 text-lg" />

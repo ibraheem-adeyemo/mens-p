@@ -1,5 +1,5 @@
 export const NotificationBell: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -45,7 +45,7 @@ export const ArrowDown: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 export const HamburgerIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     width="24"

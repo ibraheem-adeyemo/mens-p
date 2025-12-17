@@ -1,7 +1,7 @@
 import React from "react";
 
 export const DashboardIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -47,7 +47,7 @@ export const DashboardIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
 );
 
 export const UserManagementIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -92,7 +92,7 @@ export const UserManagementIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
 );
 
 export const RolesManagementIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -173,7 +173,7 @@ export const RolesManagementIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
 );
 
 export const ControlManagementIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -258,7 +258,7 @@ export const CustomerInformationIcon: React.FC<
 );
 
 export const AuditTrailIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -318,7 +318,7 @@ export const AuditTrailIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
 );
 
 export const TransactionsIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -350,7 +350,7 @@ export const TransactionsIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
 );
 
 export const RequestsIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -429,7 +429,7 @@ export const ReportsIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 export const SettingsIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -461,7 +461,7 @@ export const SettingsIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
 );
 
 export const SidebarToggleIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"

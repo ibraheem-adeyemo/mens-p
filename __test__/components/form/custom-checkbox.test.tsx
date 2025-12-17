@@ -10,7 +10,7 @@ describe("CheckBox Component", () => {
   describe("Initial Render", () => {
     it("renders the checkbox container", () => {
       render(
-        <CheckBox checked={false} onChange={() => {}} label={labelText} />,
+        <CheckBox checked={false} onChange={() => {}} label={labelText} />
       );
       const container = screen.getByTestId("custom-checkbox");
       expect(container).toBeInTheDocument();
@@ -19,7 +19,7 @@ describe("CheckBox Component", () => {
 
     it("renders label correctly", () => {
       render(
-        <CheckBox checked={false} onChange={() => {}} label={labelText} />,
+        <CheckBox checked={false} onChange={() => {}} label={labelText} />
       );
       const label = screen.getByText(labelText);
       expect(label).toBeInTheDocument();
@@ -34,7 +34,7 @@ describe("CheckBox Component", () => {
           onChange={() => {}}
           label={labelText}
           className="custom-class"
-        />,
+        />
       );
       const checkboxRoot = screen.getByRole("checkbox");
       expect(checkboxRoot).toHaveClass("custom-class");
@@ -42,7 +42,7 @@ describe("CheckBox Component", () => {
 
     it("renders unchecked by default", () => {
       render(
-        <CheckBox checked={false} onChange={() => {}} label={labelText} />,
+        <CheckBox checked={false} onChange={() => {}} label={labelText} />
       );
       const checkboxRoot = screen.getByRole("checkbox");
       expect(checkboxRoot).not.toHaveAttribute("data-state", "checked");
@@ -59,7 +59,7 @@ describe("CheckBox Component", () => {
     it("calls onChange handler when clicked", () => {
       const handleChange = jest.fn();
       render(
-        <CheckBox checked={false} onChange={handleChange} label={labelText} />,
+        <CheckBox checked={false} onChange={handleChange} label={labelText} />
       );
       const checkboxRoot = screen.getByRole("checkbox");
       fireEvent.click(checkboxRoot);
@@ -70,22 +70,14 @@ describe("CheckBox Component", () => {
       let checked = false;
       const handleChange = jest.fn(() => (checked = !checked));
       render(
-        <CheckBox
-          checked={checked}
-          onChange={handleChange}
-          label={labelText}
-        />,
+        <CheckBox checked={checked} onChange={handleChange} label={labelText} />
       );
       const checkboxRoot = screen.getByRole("checkbox");
       fireEvent.click(checkboxRoot);
       expect(handleChange).toHaveBeenCalled();
       // Re-render with updated checked state
       render(
-        <CheckBox
-          checked={checked}
-          onChange={handleChange}
-          label={labelText}
-        />,
+        <CheckBox checked={checked} onChange={handleChange} label={labelText} />
       );
       const updatedCheckbox = screen.getByRole("checkbox");
       expect(updatedCheckbox).toHaveAttribute("data-state", "checked");
@@ -95,14 +87,14 @@ describe("CheckBox Component", () => {
   describe("Label & Accessibility", () => {
     it("renders label text correctly", () => {
       render(
-        <CheckBox checked={false} onChange={() => {}} label={labelText} />,
+        <CheckBox checked={false} onChange={() => {}} label={labelText} />
       );
       expect(screen.getByText(labelText)).toBeVisible();
     });
 
     it("checkbox is focusable", () => {
       render(
-        <CheckBox checked={false} onChange={() => {}} label={labelText} />,
+        <CheckBox checked={false} onChange={() => {}} label={labelText} />
       );
       const checkboxRoot = screen.getByRole("checkbox");
       checkboxRoot.focus();
@@ -112,7 +104,7 @@ describe("CheckBox Component", () => {
     it("allows clicking label to trigger onChange", () => {
       const handleChange = jest.fn();
       render(
-        <CheckBox checked={false} onChange={handleChange} label={labelText} />,
+        <CheckBox checked={false} onChange={handleChange} label={labelText} />
       );
       const label = screen.getByText(labelText);
       fireEvent.click(label);
@@ -124,8 +116,8 @@ describe("CheckBox Component", () => {
     it("renders without optional id prop", () => {
       expect(() =>
         render(
-          <CheckBox checked={false} onChange={() => {}} label={labelText} />,
-        ),
+          <CheckBox checked={false} onChange={() => {}} label={labelText} />
+        )
       ).not.toThrow();
     });
 
@@ -151,7 +143,7 @@ describe("CheckBox Component", () => {
         <>
           <CheckBox checked={false} onChange={handleChange1} label="One" />
           <CheckBox checked={true} onChange={handleChange2} label="Two" />
-        </>,
+        </>
       );
 
       const checkboxes = screen.getAllByRole("checkbox");
@@ -163,7 +155,7 @@ describe("CheckBox Component", () => {
 
     it("remounts correctly without state leakage", () => {
       const { unmount } = render(
-        <CheckBox checked={false} onChange={() => {}} label={labelText} />,
+        <CheckBox checked={false} onChange={() => {}} label={labelText} />
       );
       unmount();
       render(<CheckBox checked={true} onChange={() => {}} label={labelText} />);
@@ -181,7 +173,7 @@ describe("CheckBox Component", () => {
   describe("CSS & Styling", () => {
     it("applies default Tailwind classes to checkbox", () => {
       render(
-        <CheckBox checked={false} onChange={() => {}} label={labelText} />,
+        <CheckBox checked={false} onChange={() => {}} label={labelText} />
       );
       const checkboxRoot = screen.getByRole("checkbox");
       expect(checkboxRoot).toHaveClass(
@@ -194,7 +186,7 @@ describe("CheckBox Component", () => {
         "border",
         "border-gray-400",
         "data-[state=checked]:border-button-primary-fill-active",
-        "data-[state=checked]:bg-button-primary-fill-active",
+        "data-[state=checked]:bg-button-primary-fill-active"
       );
     });
   });

@@ -10,7 +10,7 @@ interface BackButtonContextType {
 }
 
 const BackButtonContext = createContext<BackButtonContextType | undefined>(
-  undefined,
+  undefined
 );
 
 export const BackButtonProvider = ({

@@ -30,7 +30,7 @@ describe("RootLayout", () => {
     render(
       <RootLayout>
         <div>Test content</div>
-      </RootLayout>,
+      </RootLayout>
     );
 
     const html = document.querySelector("html");
@@ -42,7 +42,7 @@ describe("RootLayout", () => {
     render(
       <RootLayout>
         <div>Test content</div>
-      </RootLayout>,
+      </RootLayout>
     );
 
     expect(document.body).toHaveClass("--averta antialiased");
@@ -52,7 +52,7 @@ describe("RootLayout", () => {
     render(
       <RootLayout>
         <div>Test content</div>
-      </RootLayout>,
+      </RootLayout>
     );
 
     const body = document.querySelector("body");
@@ -64,7 +64,7 @@ describe("RootLayout", () => {
     render(
       <RootLayout>
         <div>Test content</div>
-      </RootLayout>,
+      </RootLayout>
     );
 
     const body = document.querySelector("body");
@@ -78,7 +78,7 @@ describe("RootLayout", () => {
     render(
       <RootLayout>
         <div data-testid="test-child">{testContent}</div>
-      </RootLayout>,
+      </RootLayout>
     );
 
     // Verify Providers mock was rendered
@@ -94,7 +94,7 @@ describe("RootLayout", () => {
       <RootLayout>
         <div data-testid="child-1">First child</div>
         <div data-testid="child-2">Second child</div>
-      </RootLayout>,
+      </RootLayout>
     );
 
     expect(screen.getByTestId("child-1")).toBeInTheDocument();
@@ -105,7 +105,7 @@ describe("RootLayout", () => {
     render(
       <RootLayout>
         <div data-testid="nested-child">Nested content</div>
-      </RootLayout>,
+      </RootLayout>
     );
 
     const html = document.querySelector("html");
@@ -126,7 +126,7 @@ describe("RootLayout", () => {
     render(
       <RootLayout>
         <div>Test</div>
-      </RootLayout>,
+      </RootLayout>
     );
 
     // Verify localFont was called
@@ -134,7 +134,7 @@ describe("RootLayout", () => {
       expect.objectContaining({
         variable: "--averta",
         src: expect.any(Array),
-      }),
+      })
     );
 
     // Verify src array contains expected font configurations

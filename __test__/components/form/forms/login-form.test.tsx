@@ -18,11 +18,11 @@ jest.mock("@/components/forms/text-field", () =>
         </button>
       )}
     </div>
-  )),
+  ))
 );
 
 jest.mock("@/components/forms/custom-button", () =>
-  jest.fn(({ text }) => <button data-testid="login-button">{text}</button>),
+  jest.fn(({ text }) => <button data-testid="login-button">{text}</button>)
 );
 
 jest.mock("@/components/forms/custom-checkbox", () =>
@@ -33,7 +33,7 @@ jest.mock("@/components/forms/custom-checkbox", () =>
       checked={checked}
       onChange={onChange}
     />
-  )),
+  ))
 );
 
 // ---- Mock useAuthForm hook ----

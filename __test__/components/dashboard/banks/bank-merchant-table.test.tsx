@@ -196,7 +196,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByTestId("data-table")).toBeInTheDocument();
     });
@@ -207,7 +207,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByText("Linked Merchants")).toBeInTheDocument();
       expect(screen.getByText(/Find and manage users/i)).toBeInTheDocument();
@@ -219,7 +219,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByText("Merchant Name")).toBeInTheDocument();
       expect(screen.getByText("Merchant Id")).toBeInTheDocument();
@@ -235,7 +235,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByText("ABC Store")).toBeInTheDocument();
       expect(screen.getByText("XYZ Shop")).toBeInTheDocument();
@@ -249,7 +249,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       const statusPills = screen.getAllByTestId("status-pill");
       expect(statusPills).toHaveLength(2);
@@ -261,7 +261,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByText("Retail")).toBeInTheDocument();
       expect(screen.getByText("Electronics")).toBeInTheDocument();
@@ -273,7 +273,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByText("2025-12-10")).toBeInTheDocument();
       expect(screen.getByText("2025-12-09")).toBeInTheDocument();
@@ -287,7 +287,7 @@ describe("BankMerchantTable", () => {
           data={[]}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByTestId("data-table")).toBeInTheDocument();
     });
@@ -298,7 +298,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={true}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByTestId("loading")).toBeInTheDocument();
     });
@@ -309,7 +309,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={true}
           resetTable={mockResetTable}
-        />,
+        />
       );
       const statusPills = screen.getAllByTestId("status-pill");
       statusPills.forEach((pill) => {
@@ -323,7 +323,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByText("ABC Store")).toBeInTheDocument();
 
@@ -343,7 +343,7 @@ describe("BankMerchantTable", () => {
           data={newData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByText("New Merchant")).toBeInTheDocument();
       expect(screen.queryByText("ABC Store")).not.toBeInTheDocument();
@@ -365,7 +365,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const actionsButtons = screen.getAllByTestId("view-actions");
@@ -394,7 +394,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       expect(screen.getByRole("dialog")).toBeInTheDocument();
@@ -415,7 +415,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       expect(screen.queryByText("Cancel")).not.toBeInTheDocument();
@@ -436,7 +436,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const closeButton = screen.getByText("Close");
@@ -455,7 +455,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const actionsButtons = screen.getAllByTestId("view-actions");
@@ -478,7 +478,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const actionsButtons = screen.getAllByTestId("view-actions");
@@ -498,7 +498,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const actionsButtons = screen.getAllByTestId("view-actions");
@@ -527,7 +527,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const actionsButtons = screen.getAllByTestId("view-actions");
@@ -549,7 +549,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       const dropdowns = screen.getAllByTestId("options-dropdown");
       expect(dropdowns).toHaveLength(2);
@@ -561,7 +561,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const actionsButtons = screen.getAllByTestId("view-actions");
@@ -579,7 +579,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const actionsButtons = screen.getAllByTestId("view-actions");
@@ -605,7 +605,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const actionsButtons = screen.getAllByTestId("view-actions");
@@ -634,7 +634,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
 
       const refreshButton = screen.getByText("Refresh");
@@ -653,7 +653,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       expect(screen.getByText("M001")).toBeInTheDocument();
       expect(screen.getByText("M002")).toBeInTheDocument();
@@ -665,7 +665,7 @@ describe("BankMerchantTable", () => {
           data={mockData}
           isLoading={false}
           resetTable={mockResetTable}
-        />,
+        />
       );
       const statusPills = screen.getAllByTestId("status-pill");
       expect(statusPills[0]).toHaveTextContent("active");

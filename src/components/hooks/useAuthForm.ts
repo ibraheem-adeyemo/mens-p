@@ -42,7 +42,7 @@ export const useAuthForm = () => {
 
   const updateSignupFormData = (
     field: keyof ISignupFormProp,
-    value: string,
+    value: string
   ) => {
     setSignupFormData((prev) => ({
       ...prev,

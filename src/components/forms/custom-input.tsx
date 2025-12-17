@@ -19,7 +19,7 @@ const CustomInput = ({
     const isValidNumber = !Number.isNaN(Number(event?.target.value));
 
     const isValidCurrencyValue = !Number.isNaN(
-      Number(event.target.value.replaceAll(",", "")),
+      Number(event.target.value.replaceAll(",", ""))
     );
 
     if (inputType == "number" && !isValidNumber) {

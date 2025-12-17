@@ -37,7 +37,7 @@ export const ChevronUp: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 export const ToggleDropdown: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -116,7 +116,7 @@ export const GridIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 export const BuildingIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     width="24"
@@ -558,7 +558,7 @@ export const InfoIcon: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
 );
 
 export const FileUploadIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     width="32"

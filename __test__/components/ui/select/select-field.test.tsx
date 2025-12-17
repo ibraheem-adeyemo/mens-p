@@ -51,7 +51,7 @@ describe("SelectField Component", () => {
         label: "Test Select",
         idValue: "test-select",
         hasRequiredStar: true,
-      }),
+      })
     );
 
     const selectWrapper = screen.getByTestId("select-field");
@@ -230,7 +230,7 @@ describe("SelectField Component", () => {
 
   it("updates selected value when value prop changes", () => {
     const { rerender } = render(
-      <SelectField {...baseProps} value={options[0]} />,
+      <SelectField {...baseProps} value={options[0]} />
     );
     rerender(<SelectField {...baseProps} value={options[1]} />);
     expect(screen.getByText("Option 2")).toBeInTheDocument();
@@ -247,7 +247,7 @@ describe("SelectField Component", () => {
     render(<SelectField {...baseProps} />);
     expect(
       (SelectFieldModule as { globalSelectedOptions: object })
-        .globalSelectedOptions,
+        .globalSelectedOptions
     ).toEqual({});
   });
 });

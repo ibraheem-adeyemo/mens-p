@@ -54,12 +54,12 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div data-testid="test-child">Test Content</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByTestId("test-child")).toBeInTheDocument();
       expect(screen.getByTestId("test-child")).toHaveTextContent(
-        "Test Content",
+        "Test Content"
       );
     });
 
@@ -67,12 +67,12 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByText("Manage bank tenants")).toBeInTheDocument();
       expect(
-        screen.getByText("Welcome to PayLens! Manage banks and merchants"),
+        screen.getByText("Welcome to PayLens! Manage banks and merchants")
       ).toBeInTheDocument();
     });
 
@@ -80,7 +80,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByTestId("login-icon")).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       const bgImage = screen.getByAltText("login display");
@@ -106,7 +106,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       const logo = screen.getByAltText("Interswitch logo");
@@ -120,7 +120,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       const logo = screen.getByAltText("Interswitch logo");
@@ -134,7 +134,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       const logo = screen.getByAltText("Interswitch logo");
@@ -149,7 +149,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.queryByTestId("back-icon")).not.toBeInTheDocument();
@@ -161,7 +161,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByTestId("back-icon")).toBeInTheDocument();
@@ -173,7 +173,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByTestId("back-icon")).toBeInTheDocument();
@@ -185,7 +185,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByTestId("back-icon")).toBeInTheDocument();
@@ -199,7 +199,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       const backButton = screen.getByRole("button");
@@ -214,7 +214,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       const buttons = screen.queryAllByRole("button");
@@ -227,7 +227,7 @@ describe("Auth Layout", () => {
       const { container } = render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       const mainContainer = container.firstChild;
@@ -236,7 +236,7 @@ describe("Auth Layout", () => {
         "flex-col",
         "md:flex-row",
         "w-full",
-        "min-h-screen",
+        "min-h-screen"
       );
     });
 
@@ -244,7 +244,7 @@ describe("Auth Layout", () => {
       const { container } = render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       // Check for the left section with background
@@ -263,7 +263,7 @@ describe("Auth Layout", () => {
         <Layout>
           <div data-testid="child-1">First Child</div>
           <div data-testid="child-2">Second Child</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByTestId("child-1")).toBeInTheDocument();
@@ -277,7 +277,7 @@ describe("Auth Layout", () => {
             <input type="text" placeholder="Email" />
             <button type="submit">Submit</button>
           </form>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByTestId("test-form")).toBeInTheDocument();
@@ -291,7 +291,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       expect(screen.getByAltText("login display")).toBeInTheDocument();
@@ -304,7 +304,7 @@ describe("Auth Layout", () => {
       render(
         <Layout>
           <div>Child</div>
-        </Layout>,
+        </Layout>
       );
 
       const backButton = screen.getByRole("button");

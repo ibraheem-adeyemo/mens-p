@@ -40,7 +40,7 @@ describe("Bank Components Index", () => {
     it("should render BankActivitiesTable when imported", () => {
       const { BankActivitiesTable } = BankComponents;
       expect(() =>
-        render(<BankActivitiesTable activities={[]} />),
+        render(<BankActivitiesTable activities={[]} />)
       ).not.toThrow();
     });
 
@@ -58,7 +58,7 @@ describe("Bank Components Index", () => {
     it("should render BankFilter when imported", () => {
       const { BankFilter } = BankComponents;
       expect(() =>
-        render(<BankFilter onFilterChange={jest.fn()} />),
+        render(<BankFilter onFilterChange={jest.fn()} />)
       ).not.toThrow();
     });
 
@@ -76,7 +76,7 @@ describe("Bank Components Index", () => {
         bankCode: "TB001",
       };
       expect(() =>
-        render(<BankProfileDetails profile={mockProfile} />),
+        render(<BankProfileDetails profile={mockProfile} />)
       ).not.toThrow();
     });
 
@@ -108,7 +108,7 @@ describe("Bank Components Index", () => {
 
     it("should have correct component names", () => {
       expect(BankComponents.BankActivitiesTable.name).toBe(
-        "BankActivitiesTable",
+        "BankActivitiesTable"
       );
       expect(BankComponents.BankDetails.name).toBe("BankDetails");
       expect(BankComponents.BankFilter.name).toBe("BankFilter");

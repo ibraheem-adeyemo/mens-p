@@ -32,7 +32,7 @@ describe("Providers Component", () => {
     render(
       <Providers>
         <div data-testid="child">Hello World</div>
-      </Providers>,
+      </Providers>
     );
 
     expect(screen.getByTestId("child")).toBeInTheDocument();
@@ -42,7 +42,7 @@ describe("Providers Component", () => {
     render(
       <Providers>
         <div>Test</div>
-      </Providers>,
+      </Providers>
     );
 
     const themeProvider = screen.getByTestId("theme-provider");
@@ -59,7 +59,7 @@ describe("Providers Component", () => {
     render(
       <Providers>
         <div>Test</div>
-      </Providers>,
+      </Providers>
     );
 
     const reduxProvider = screen.getByTestId("redux-provider");

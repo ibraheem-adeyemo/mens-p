@@ -43,7 +43,7 @@ const TableHeader = <TData,>({
                   ? null
                   : flexRender(
                       header.column.columnDef.header,
-                      header.getContext(),
+                      header.getContext()
                     )}
                 <span className="text-xs">{sortIndicator}</span>
               </th>

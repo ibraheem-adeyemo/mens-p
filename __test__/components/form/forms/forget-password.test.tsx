@@ -14,7 +14,7 @@ jest.mock("@/components/forms/text-field", () =>
         onBlur={onBlur}
       />
     </div>
-  )),
+  ))
 );
 
 // ---- Mock Button ----
@@ -23,7 +23,7 @@ jest.mock("@/components/forms/custom-button", () =>
     <button data-testid="submit-btn" type="submit">
       {text}
     </button>
-  )),
+  ))
 );
 
 // ---- Mock Yup Validation Schema ----
@@ -63,7 +63,7 @@ describe("ForgotPasswordForm", () => {
     (FORGOT_PASSWORD_SCHEMA.validateSync as jest.Mock).mockImplementation(
       () => {
         throw { path: "email", message: "Invalid email format" };
-      },
+      }
     );
 
     render(<ForgotPasswordForm />);
@@ -80,7 +80,7 @@ describe("ForgotPasswordForm", () => {
 
   it("submits form when valid email is entered", async () => {
     (FORGOT_PASSWORD_SCHEMA.validateSync as jest.Mock).mockImplementation(
-      () => true,
+      () => true
     );
 
     render(<ForgotPasswordForm />);
@@ -94,7 +94,7 @@ describe("ForgotPasswordForm", () => {
     await waitFor(() => {
       expect(consoleSpy).toHaveBeenCalledWith(
         "Send reset link to:",
-        "valid@example.com",
+        "valid@example.com"
       );
     });
   });

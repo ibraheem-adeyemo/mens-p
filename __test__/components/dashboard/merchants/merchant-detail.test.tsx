@@ -385,8 +385,8 @@ describe("MerchantDetails Component", () => {
       render(<MerchantDetails merchant={longNameMerchant} />);
       expect(
         screen.getByText(
-          "Very Long Bank Name That Might Wrap To Multiple Lines",
-        ),
+          "Very Long Bank Name That Might Wrap To Multiple Lines"
+        )
       ).toBeInTheDocument();
     });
 

@@ -51,8 +51,8 @@ describe("ForgotPasswordPage", () => {
 
       expect(
         screen.getByText(
-          "A reset link will be sent to your registered email address.",
-        ),
+          "A reset link will be sent to your registered email address."
+        )
       ).toBeInTheDocument();
     });
 
@@ -66,7 +66,7 @@ describe("ForgotPasswordPage", () => {
       render(<ForgotPasswordPage />);
 
       expect(
-        screen.queryByTestId("email-sent-component"),
+        screen.queryByTestId("email-sent-component")
       ).not.toBeInTheDocument();
     });
   });
@@ -81,7 +81,7 @@ describe("ForgotPasswordPage", () => {
         "font-averta",
         "font-semibold",
         "leading-[100%]",
-        "mb-[8px]",
+        "mb-[8px]"
       );
     });
 
@@ -128,10 +128,10 @@ describe("ForgotPasswordPage", () => {
       // Should not render forgot password or email sent
       expect(screen.queryByText("Forgot Password?")).not.toBeInTheDocument();
       expect(
-        screen.queryByTestId("forgot-password-form"),
+        screen.queryByTestId("forgot-password-form")
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByTestId("email-sent-component"),
+        screen.queryByTestId("email-sent-component")
       ).not.toBeInTheDocument();
     });
   });
@@ -164,7 +164,7 @@ describe("ForgotPasswordPage", () => {
       render(<ForgotPasswordPage />);
 
       const description = screen.getByText(
-        "A reset link will be sent to your registered email address.",
+        "A reset link will be sent to your registered email address."
       );
       expect(description).toBeInTheDocument();
     });
@@ -225,7 +225,7 @@ describe("ForgotPasswordPage", () => {
       render(<ForgotPasswordPage />);
 
       const description = screen.getByText(
-        /a reset link will be sent to your registered email address/i,
+        /a reset link will be sent to your registered email address/i
       );
       expect(description).toBeVisible();
     });

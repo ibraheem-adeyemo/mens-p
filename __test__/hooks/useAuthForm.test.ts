@@ -101,7 +101,7 @@ describe("useAuthForm Hook", () => {
       expect.objectContaining({
         password: "pass123",
         confirmPassword: "pass123",
-      }),
+      })
     );
   });
 

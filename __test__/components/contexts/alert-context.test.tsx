@@ -11,7 +11,7 @@ describe("AlertContext", () => {
   test("AlertConsumer throws if used outside provider", () => {
     const { result } = renderHook(() => AlertConsumer());
     expect(() => result.current).toThrow(
-      "AlertConsumer must be used within a AlertProvider",
+      "AlertConsumer must be used within a AlertProvider"
     );
   });
 

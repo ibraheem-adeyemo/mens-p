@@ -28,7 +28,7 @@ const tableSlice = createSlice({
             if (_.isArray(objValue)) {
               return srcValue;
             }
-          },
+          }
         );
       } else {
         console.log("payload is not an object");

@@ -164,7 +164,7 @@ describe("ResetPasswordForm", () => {
       expect(consoleSpy).toHaveBeenCalledWith("Updated Password:", {
         password: "Password1!",
         confirmPassword: "Password1!",
-      }),
+      })
     );
 
     consoleSpy.mockRestore();

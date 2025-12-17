@@ -34,7 +34,7 @@ export const AlertProvider = ({ children }: { children: ReactNode }) => {
       showAlert,
       removeAlert,
     }),
-    [alerts], // Only recreate when Alerts changes
+    [alerts] // Only recreate when Alerts changes
   );
 
   return (

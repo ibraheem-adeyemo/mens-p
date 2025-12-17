@@ -22,7 +22,7 @@ describe("Custom Select Components", () => {
     render(
       <Select>
         <SelectTrigger>Trigger Text</SelectTrigger>
-      </Select>,
+      </Select>
     );
     const trigger = screen.getByTestId("custom-select");
     expect(trigger).toBeInTheDocument();
@@ -33,7 +33,7 @@ describe("Custom Select Components", () => {
     render(
       <Select>
         <SelectTrigger className="my-custom-class">Trigger</SelectTrigger>
-      </Select>,
+      </Select>
     );
     const trigger = screen.getByTestId("custom-select");
     expect(trigger).toHaveClass("my-custom-class");
@@ -44,11 +44,11 @@ describe("Custom Select Components", () => {
       <Select>
         <SelectTrigger>Trigger</SelectTrigger>
         <SelectContent position="popper">Content Text</SelectContent>
-      </Select>,
+      </Select>
     );
     expect(screen.getByText("Content Text")).toBeInTheDocument();
     expect(screen.getByText("Content Text").parentElement).toHaveClass(
-      "relative z-[999]",
+      "relative z-[999]"
     );
   });
 
@@ -61,7 +61,7 @@ describe("Custom Select Components", () => {
             Option 1
           </SelectItem>
         </SelectContent>
-      </Select>,
+      </Select>
     );
     const item = screen.getByText("Option 1");
     expect(item).toBeInTheDocument();
@@ -72,7 +72,7 @@ describe("Custom Select Components", () => {
     render(
       <Select>
         <SelectLabel>Label Text</SelectLabel>
-      </Select>,
+      </Select>
     );
     expect(screen.getByText("Label Text")).toBeInTheDocument();
   });
@@ -82,7 +82,7 @@ describe("Custom Select Components", () => {
       <>
         <SelectScrollUpButton />
         <SelectScrollDownButton />
-      </>,
+      </>
     );
     expect(screen.getAllByTestId("chevron-up")[0]).toBeInTheDocument();
     expect(screen.getAllByTestId("chevron-down")[0]).toBeInTheDocument();
@@ -100,7 +100,7 @@ describe("Custom Select Components", () => {
       <Select>
         <SelectTrigger />
         <SelectContent />
-      </Select>,
+      </Select>
     );
     const trigger = screen.getByTestId("custom-select");
     expect(trigger).toBeInTheDocument();
@@ -111,7 +111,7 @@ describe("Custom Select Components", () => {
     render(
       <Select>
         <SelectTrigger ref={ref}>Trigger</SelectTrigger>
-      </Select>,
+      </Select>
     );
     expect(ref.current).not.toBeNull();
     expect(ref.current?.tagName).toBe("BUTTON");
@@ -124,7 +124,7 @@ describe("Custom Select Components", () => {
         <SelectContent>
           <SelectItem value="">Option 1</SelectItem>
         </SelectContent>
-      </Select>,
+      </Select>
     );
     const trigger = screen.getByTestId("custom-select");
     fireEvent.click(trigger);
@@ -139,7 +139,7 @@ describe("Custom Select Components", () => {
         <SelectContent>
           <SelectItem value="1">Option 1</SelectItem>
         </SelectContent>
-      </Select>,
+      </Select>
     );
     const trigger = screen.getByTestId("custom-select");
     fireEvent.click(trigger);
@@ -151,7 +151,7 @@ describe("Custom Select Components", () => {
     render(
       <Select>
         <SelectTrigger disabled>Trigger</SelectTrigger>
-      </Select>,
+      </Select>
     );
     const trigger = screen.getByTestId("custom-select");
     expect(trigger).toHaveAttribute("disabled");
@@ -164,7 +164,7 @@ describe("Custom Select Components", () => {
           <SelectItem value="1">Option 1</SelectItem>
           <SelectItem value="2">Option 2</SelectItem>
         </SelectContent>
-      </Select>,
+      </Select>
     );
     expect(screen.getByText("Option 1")).toBeInTheDocument();
     expect(screen.getByText("Option 2")).toBeInTheDocument();
@@ -175,7 +175,7 @@ describe("Custom Select Components", () => {
       <Select>
         <SelectTrigger>Trigger</SelectTrigger>
         <SelectContent>Portal Content</SelectContent>
-      </Select>,
+      </Select>
     );
     expect(screen.getByText("Portal Content")).toBeInTheDocument();
   });
@@ -184,7 +184,7 @@ describe("Custom Select Components", () => {
     render(
       <Select>
         <SelectContent position="popper">Content</SelectContent>
-      </Select>,
+      </Select>
     );
     expect(screen.getByText("Content")).toBeInTheDocument();
   });

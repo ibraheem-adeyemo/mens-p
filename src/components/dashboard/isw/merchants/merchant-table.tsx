@@ -41,7 +41,7 @@ const MerchantTable = ({
 
   useEffect(() => {
     showSuccess(
-      "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now.",
+      "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now."
     );
   }, []);
 

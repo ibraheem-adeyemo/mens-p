@@ -13,12 +13,12 @@ describe("LoginPage", () => {
 
     // Heading
     expect(
-      screen.getByRole("heading", { name: /log in/i }),
+      screen.getByRole("heading", { name: /log in/i })
     ).toBeInTheDocument();
 
     // Paragraph
     expect(
-      screen.getByText(/Welcome back! Enter your details to access dashboard/i),
+      screen.getByText(/Welcome back! Enter your details to access dashboard/i)
     ).toBeInTheDocument();
   });
 

@@ -54,7 +54,7 @@ jest.mock("@/components/ui/select/select-field", () => {
           value={value?.value || ""}
           onChange={(e) => {
             const selectedOption = options.find(
-              (opt: any) => opt.value === e.target.value,
+              (opt: any) => opt.value === e.target.value
             );
             if (selectedOption) {
               onChange(selectedOption);
@@ -112,7 +112,7 @@ describe("BankFilter Component", () => {
     it("should apply correct container styling classes", () => {
       const { container } = render(<BankFilter />);
       const filterContainer = container.querySelector(
-        ".border.border-input-fill-disabled",
+        ".border.border-input-fill-disabled"
       );
       expect(filterContainer).toBeInTheDocument();
       expect(filterContainer).toHaveClass("bg-surface-primary");
@@ -123,7 +123,7 @@ describe("BankFilter Component", () => {
     it("should have default placeholder value", () => {
       render(<BankFilter />);
       const selectField = screen.getByTestId(
-        "selected field id",
+        "selected field id"
       ) as HTMLSelectElement;
       expect(selectField.value).toBe("");
     });
@@ -131,7 +131,7 @@ describe("BankFilter Component", () => {
     it("should update select value when option is selected", () => {
       render(<BankFilter />);
       const selectField = screen.getByTestId(
-        "selected field id",
+        "selected field id"
       ) as HTMLSelectElement;
 
       fireEvent.change(selectField, { target: { value: "Active" } });
@@ -176,7 +176,7 @@ describe("BankFilter Component", () => {
     it("should maintain selected value after selection", () => {
       render(<BankFilter />);
       const selectField = screen.getByTestId(
-        "selected field id",
+        "selected field id"
       ) as HTMLSelectElement;
 
       fireEvent.change(selectField, { target: { value: "Active" } });
@@ -191,7 +191,7 @@ describe("BankFilter Component", () => {
     it("should have empty initial search value", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
       expect(searchInput.value).toBe("");
     });
@@ -199,7 +199,7 @@ describe("BankFilter Component", () => {
     it("should update search value when user types", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
 
       fireEvent.change(searchInput, { target: { value: "First Bank" } });
@@ -210,7 +210,7 @@ describe("BankFilter Component", () => {
     it("should handle single character input", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
 
       fireEvent.change(searchInput, { target: { value: "A" } });
@@ -221,7 +221,7 @@ describe("BankFilter Component", () => {
     it("should handle multiple character input", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
 
       fireEvent.change(searchInput, { target: { value: "ABC Bank" } });
@@ -232,7 +232,7 @@ describe("BankFilter Component", () => {
     it("should handle clearing search input", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
 
       fireEvent.change(searchInput, { target: { value: "Test" } });
@@ -245,7 +245,7 @@ describe("BankFilter Component", () => {
     it("should handle special characters in search", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
 
       fireEvent.change(searchInput, { target: { value: "Bank-123" } });
@@ -256,7 +256,7 @@ describe("BankFilter Component", () => {
     it("should handle numeric input in search", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
 
       fireEvent.change(searchInput, { target: { value: "001" } });
@@ -280,7 +280,7 @@ describe("BankFilter Component", () => {
     it("should handle both search and filter working together", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
       const selectField = screen.getByTestId("selected field id");
 
@@ -390,7 +390,7 @@ describe("BankFilter Component", () => {
     it("should handle whitespace in search", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
 
       fireEvent.change(searchInput, { target: { value: "   " } });
@@ -403,10 +403,10 @@ describe("BankFilter Component", () => {
     it("should maintain independent state for search and filter", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
       const selectField = screen.getByTestId(
-        "selected field id",
+        "selected field id"
       ) as HTMLSelectElement;
 
       // Set search value
@@ -425,10 +425,10 @@ describe("BankFilter Component", () => {
     it("should reset search but maintain filter", () => {
       render(<BankFilter />);
       const searchInput = screen.getByTestId(
-        "search-input",
+        "search-input"
       ) as HTMLInputElement;
       const selectField = screen.getByTestId(
-        "selected field id",
+        "selected field id"
       ) as HTMLSelectElement;
 
       fireEvent.change(searchInput, { target: { value: "Test" } });

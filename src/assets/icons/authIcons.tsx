@@ -131,7 +131,7 @@ export const PasswordResetSuccessfulLogo: React.FC<
 );
 
 export const AuthAvarterIcon: React.FC<React.SVGProps<SVGSVGElement>> = (
-  props,
+  props
 ) => (
   <svg
     width="40"

@@ -4,7 +4,7 @@ import EmailSent from "@/components/forms/forms/email-sent";
 
 // ---- Mock Button Component ----
 jest.mock("@/components/forms/custom-button", () =>
-  jest.fn(({ text }) => <button data-testid="mock-button">{text}</button>),
+  jest.fn(({ text }) => <button data-testid="mock-button">{text}</button>)
 );
 
 // ---- Mock next/image to avoid actual image rendering ----

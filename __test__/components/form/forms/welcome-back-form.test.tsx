@@ -116,7 +116,7 @@ describe("WelcomeBackForm Component", () => {
     await user.click(submitButton);
 
     expect(
-      await screen.findByText(/password is required/i),
+      await screen.findByText(/password is required/i)
     ).toBeInTheDocument();
     expect(handleLoginSubmit).not.toHaveBeenCalled();
   });
@@ -131,7 +131,7 @@ describe("WelcomeBackForm Component", () => {
     await user.click(screen.getByRole("button", { name: /log in/i }));
 
     expect(
-      await screen.findByText(/password must be at least/i),
+      await screen.findByText(/password must be at least/i)
     ).toBeInTheDocument();
     expect(handleLoginSubmit).not.toHaveBeenCalled();
   });

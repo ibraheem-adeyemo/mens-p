@@ -18,10 +18,10 @@ export const useBank = () => {
   const [bankData, setBankData] = useState<BankActionResponse[]>([]);
   const [statusFilter, setStatusFilter] = useState<BankStatus>("All");
   const [bankMerchants, setBankMerchants] = useState<BankMarchantResponse[]>(
-    [],
+    []
   );
   const [bankActivities, setBankActivities] = useState<BankActivityResponse[]>(
-    [],
+    []
   );
   const [bankDetail, setBankDetail] = useState<BankDataDetail | undefined>();
 
@@ -41,7 +41,7 @@ export const useBank = () => {
     }
 
     const filtered = bankActions.filter(
-      (bank) => bank.status?.toLowerCase() === status.toLowerCase(),
+      (bank) => bank.status?.toLowerCase() === status.toLowerCase()
     );
 
     setBankData(filtered);

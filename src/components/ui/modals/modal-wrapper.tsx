@@ -41,7 +41,7 @@ const ModalWrapper1 = ({
           "outline-none focus:outline-none",
           fullWidth ? "w-[90%] max-w-[90%]" : "",
           width,
-          containerClassName,
+          containerClassName
         )}
         style={{ maxWidth: fullWidth ? "90%" : maxWidth }}
       >
@@ -95,7 +95,7 @@ const ModalWrapper = ({
           "max-h-[92vh] overflow-y-auto", // ⭐ IMPORTANT FIX
           fullWidth ? "w-[90%] max-w-[90%]" : "",
           width,
-          containerClassName,
+          containerClassName
         )}
         style={{ maxWidth: fullWidth ? "90%" : maxWidth }}
       >

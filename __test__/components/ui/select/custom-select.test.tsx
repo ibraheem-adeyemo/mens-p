@@ -21,9 +21,9 @@ jest.mock("@/components/ui/select/base-select", () => ({
               child as React.ReactElement<{ onSelect: () => void }>,
               {
                 onSelect: onValueChange,
-              },
+              }
             )
-          : child,
+          : child
       )}
     </div>
   ),
@@ -61,7 +61,7 @@ describe("CustomSelect Component", () => {
         options={options}
         placeholder="Select an option"
         testIdPrefix="test"
-      />,
+      />
     );
 
     const trigger = screen.getByTestId("test-trigger");
@@ -79,7 +79,7 @@ describe("CustomSelect Component", () => {
         onChange={() => {}}
         options={options}
         testIdPrefix="test"
-      />,
+      />
     );
 
     const trigger = screen.getByTestId("test-trigger");
@@ -105,7 +105,7 @@ describe("CustomSelect Component", () => {
         options={options}
         testIdPrefix="test"
         contentClassName="custom-content"
-      />,
+      />
     );
 
     const trigger = screen.getByTestId("test-trigger");
@@ -129,7 +129,7 @@ describe("CustomSelect Component", () => {
         triggerClassName="custom-trigger"
         contentClassName="custom-content"
         testIdPrefix="test"
-      />,
+      />
     );
 
     const trigger = screen.getByTestId("test-trigger");

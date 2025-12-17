@@ -40,7 +40,7 @@ const authSlice = createSlice({
     },
     loginSuccess: (
       state,
-      action: PayloadAction<{ user: User; token: string }>,
+      action: PayloadAction<{ user: User; token: string }>
     ) => {
       state.isLoading = false;
       state.isAuthenticated = true;

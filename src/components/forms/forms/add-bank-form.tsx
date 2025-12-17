@@ -47,7 +47,7 @@ export default function AddBankForm({
               "Form is ready to be submitted",
               isValid,
               errors,
-              values,
+              values
             );
           } else {
             setDialogueFormStatus(false);

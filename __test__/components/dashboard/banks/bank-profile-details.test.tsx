@@ -23,7 +23,7 @@ describe("Card Component", () => {
     render(
       <Card>
         <div>Test Content</div>
-      </Card>,
+      </Card>
     );
     expect(screen.getByText("Test Content")).toBeInTheDocument();
   });
@@ -32,7 +32,7 @@ describe("Card Component", () => {
     render(
       <Card title="Test Title">
         <div>Content</div>
-      </Card>,
+      </Card>
     );
     expect(screen.getByText("Test Title")).toBeInTheDocument();
   });
@@ -41,7 +41,7 @@ describe("Card Component", () => {
     render(
       <Card>
         <div>Content</div>
-      </Card>,
+      </Card>
     );
     expect(screen.queryByText("Test Title")).not.toBeInTheDocument();
   });
@@ -50,7 +50,7 @@ describe("Card Component", () => {
     const { container } = render(
       <Card className="custom-class">
         <div>Content</div>
-      </Card>,
+      </Card>
     );
     expect(container.firstChild).toHaveClass("custom-class");
   });

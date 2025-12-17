@@ -10,7 +10,7 @@ import { EyeOpend, EyeClosed } from "@/assets/icons/authIcons";
 
 export const ResetPasswordForm = () => {
   const [showPassword, setShowPassword] = useState<"password" | "text">(
-    "password",
+    "password"
   );
   const [showConfirmPassword, setShowConfirmPassword] = useState<
     "password" | "text"
@@ -38,7 +38,7 @@ export const ResetPasswordForm = () => {
         {({ values, errors, touched, handleChange, handleBlur }) => {
           const validation = validatePassword(
             values.password,
-            values.confirmPassword,
+            values.confirmPassword
           );
           const isPasswordValid = Object.values(validation).every(Boolean); // all true
 

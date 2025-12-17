@@ -99,7 +99,7 @@ const SelectField = ({
 
   const removeOption = (option: OptionProp): OptionProp[] => {
     return (selectedValue as OptionProp[]).filter(
-      (opt) => opt.value !== option.value,
+      (opt) => opt.value !== option.value
     );
   };
 
@@ -118,7 +118,7 @@ const SelectField = ({
       const currentValues = Array.isArray(selectedValue) ? selectedValue : [];
 
       const alreadySelected = currentValues.some(
-        (opt) => opt.value === option.value,
+        (opt) => opt.value === option.value
       );
 
       newValue = alreadySelected
@@ -155,7 +155,7 @@ const SelectField = ({
 
   const isPreviouslySelected = (option: OptionProp): boolean => {
     return Object.values(globalSelectedOptions).some(
-      (selectedOption) => selectedOption.value === option.value,
+      (selectedOption) => selectedOption.value === option.value
     );
   };
 
@@ -170,7 +170,7 @@ const SelectField = ({
 
     return options.filter(
       (option) =>
-        option.label.toLowerCase().indexOf(searchValue.toLowerCase()) >= 0,
+        option.label.toLowerCase().indexOf(searchValue.toLowerCase()) >= 0
     );
   };
 

@@ -45,7 +45,7 @@ describe("Custom Button Component", () => {
         "w-full",
         "rounded",
         "px-8",
-        "py-4",
+        "py-4"
       );
     });
 
@@ -85,7 +85,7 @@ describe("Custom Button Component", () => {
           {...defaultProps}
           isLoading={true}
           leftIcon={<span data-testid="left-icon">Icon</span>}
-        />,
+        />
       );
 
       expect(screen.getByTestId("spinner")).toBeInTheDocument();
@@ -154,7 +154,7 @@ describe("Custom Button Component", () => {
       const rightIcon = <span data-testid="right-icon">→</span>;
 
       render(
-        <Button {...defaultProps} leftIcon={leftIcon} rightIcon={rightIcon} />,
+        <Button {...defaultProps} leftIcon={leftIcon} rightIcon={rightIcon} />
       );
 
       expect(screen.getByTestId("left-icon")).toBeInTheDocument();
@@ -172,7 +172,7 @@ describe("Custom Button Component", () => {
         "flex-row",
         "items-center",
         "justify-center",
-        "space-x-2",
+        "space-x-2"
       );
     });
 
@@ -195,7 +195,7 @@ describe("Custom Button Component", () => {
 
     it("merges custom className with default classes", () => {
       render(
-        <Button {...defaultProps} className="custom-class another-class" />,
+        <Button {...defaultProps} className="custom-class another-class" />
       );
 
       const button = screen.getByTestId("custom-button");
@@ -225,7 +225,7 @@ describe("Custom Button Component", () => {
     it("does not trigger onClick when disabled", () => {
       const handleClick = jest.fn();
       render(
-        <Button {...defaultProps} disabled={true} onClick={handleClick} />,
+        <Button {...defaultProps} disabled={true} onClick={handleClick} />
       );
 
       const button = screen.getByTestId("custom-button");
@@ -237,7 +237,7 @@ describe("Custom Button Component", () => {
     it("does not trigger onClick when loading", () => {
       const handleClick = jest.fn();
       render(
-        <Button {...defaultProps} isLoading={true} onClick={handleClick} />,
+        <Button {...defaultProps} isLoading={true} onClick={handleClick} />
       );
 
       const button = screen.getByTestId("custom-button");
@@ -291,7 +291,7 @@ describe("Custom Button Component", () => {
           onClick={handleClick}
           className="custom-submit"
           type="submit"
-        />,
+        />
       );
 
       const button = screen.getByTestId("custom-button");
@@ -307,7 +307,7 @@ describe("Custom Button Component", () => {
 
     it("transitions from loading to normal state", () => {
       const { rerender } = render(
-        <Button {...defaultProps} isLoading={true} />,
+        <Button {...defaultProps} isLoading={true} />
       );
 
       expect(screen.getByTestId("spinner")).toBeInTheDocument();
@@ -355,7 +355,7 @@ describe("Custom Button Component", () => {
           {...defaultProps}
           aria-label="Submit button"
           aria-describedby="button-description"
-        />,
+        />
       );
 
       const button = screen.getByTestId("custom-button");
@@ -368,16 +368,16 @@ describe("Custom Button Component", () => {
     it("handles undefined props gracefully", () => {
       expect(() =>
         render(
-          <Button text="Test" leftIcon={undefined} rightIcon={undefined} />,
-        ),
+          <Button text="Test" leftIcon={undefined} rightIcon={undefined} />
+        )
       ).not.toThrow();
     });
 
     it("handles null values", () => {
       expect(() =>
         render(
-          <Button text="Test" className={undefined} disabled={undefined} />,
-        ),
+          <Button text="Test" className={undefined} disabled={undefined} />
+        )
       ).not.toThrow();
     });
 
