@@ -5,38 +5,52 @@ import SelectField from "@/components/ui/select/select-field";
 import { bankListData, bankStatusData } from "@/constants/mocks/mocks";
 import { OptionProp } from "@/types/components";
 import { useState } from "react";
-import { BankStatus, useBank } from "@/components/hooks/useBank";
+import { MerchantStatus } from "@/components/hooks/useMerchant";
 
-const MerchantFilter = () => {
+interface MerchantFilterProps {
+  onStatusChange?: (status: MerchantStatus) => void;
+  onSearch?: (searchTerm: string) => void;
+  onBankFilter?: (bankId: string) => void;
+}
+
+const MerchantFilter = ({
+  onStatusChange,
+  onSearch,
+  onBankFilter,
+}: MerchantFilterProps) => {
   const [selectValue, setSelectValue] = useState<OptionProp | OptionProp[]>();
   const [searchValue, setSearchValue] = useState("");
-  const [selectedBank, setSelectedBank] = useState();
-  const { setStatusFilter } = useBank();
+  const [selectedBank, setSelectedBank] = useState<OptionProp | OptionProp[]>();
 
-  const handleOnSelect = (e: OptionProp | OptionProp[]) => {
-    const value: BankStatus = Array.isArray(e)
+  const handleStatusSelect = (e: OptionProp | OptionProp[]) => {
+    const value: MerchantStatus = Array.isArray(e)
       ? "All"
-      : (e.value as unknown as BankStatus);
+      : (e.value as unknown as MerchantStatus);
     setSelectValue(e);
-    setStatusFilter(value);
+    onStatusChange?.(value);
+  };
+
+  const handleBankSelect = (e: OptionProp | OptionProp[]) => {
+    const value = Array.isArray(e) ? "" : String(e.value);
+    setSelectedBank(e);
+    onBankFilter?.(value);
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setSearchValue(value);
-
-    // optional live search
-    console.log("Live searching:", value);
+    onSearch?.(value);
   };
+
   return (
     <div>
       <div className="flex w-[100%] gap-4 border border-input-fill-disabled rounded-lg p-[1rem] bg-surface-primary">
         <div className="w-1/4">
           <SelectField
-            id="selected field id"
-            placeholder="All"
+            id="merchant-bank-filter"
+            placeholder="All Banks"
             value={selectedBank}
-            onChange={handleOnSelect}
+            onChange={handleBankSelect}
             options={bankListData}
             label="Bank"
             className="bg-input-fill-enabled"
@@ -44,10 +58,10 @@ const MerchantFilter = () => {
         </div>
         <div className="w-1/4">
           <SelectField
-            id="selected field id"
-            placeholder="All"
+            id="merchant-status-filter"
+            placeholder="All Status"
             value={selectValue}
-            onChange={handleOnSelect}
+            onChange={handleStatusSelect}
             options={bankStatusData}
             label="Status"
             className="bg-input-fill-enabled"
@@ -57,7 +71,7 @@ const MerchantFilter = () => {
           <SearchInput
             value={searchValue}
             onChange={handleSearchChange}
-            placeholder="Search by name or code"
+            placeholder="Search by merchant name or ID"
           />
         </div>
       </div>

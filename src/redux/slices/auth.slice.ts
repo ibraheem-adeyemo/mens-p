@@ -1,4 +1,3 @@
-// eslint-disable-next-line unused-imports/no-unused-imports
 import { getMockUserByRole, mockAuthTokens } from "@/constants/mocks/mocks";
 import { UserRole } from "@/types/roles";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
@@ -23,9 +22,9 @@ interface AuthState {
 }
 
 const initialState: AuthState = {
-  user: null, //getMockUserByRole(UserRole.BANK_ADMIN),
-  token: null, //mockAuthTokens.bankAdmin,
-  isAuthenticated: false,
+  user: getMockUserByRole(UserRole.SUPER_ADMIN), //null, //
+  token: mockAuthTokens.bankAdmin, //null, //
+  isAuthenticated: true,
   isLoading: false,
   error: null,
 };
@@ -40,7 +39,7 @@ const authSlice = createSlice({
     },
     loginSuccess: (
       state,
-      action: PayloadAction<{ user: User; token: string }>
+      action: PayloadAction<{ user: User; token: string }>,
     ) => {
       state.isLoading = false;
       state.isAuthenticated = true;

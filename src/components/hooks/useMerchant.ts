@@ -1,62 +1,118 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
-  bankActions,
-  bankMerchantsData,
-  bankActivities as bankActivitiesData,
-  bankDetail as bankDataDetail,
+  merchantActions,
+  merchantDetail as defaultMerchantDetail,
 } from "@/constants/mocks/mocks";
-import {
-  BankActionResponse,
-  BankActivityResponse,
-  BankDataDetail,
-  BankMarchantResponse,
-} from "@/types/services/bank.type";
+import { BankActionResponse, MerchantDetail } from "@/types/services/bank.type";
 
-export type BankStatus = "Active" | "Suspended" | "All";
+export type MerchantStatus = "Active" | "Inactive" | "Suspended" | "All";
 
-export const useBank = () => {
-  const [bankData, setBankData] = useState<BankActionResponse[]>([]);
-  const [statusFilter, setStatusFilter] = useState<BankStatus>("All");
-  const [bankMerchants, setBankMerchants] = useState<BankMarchantResponse[]>(
-    []
-  );
-  const [bankActivities, setBankActivities] = useState<BankActivityResponse[]>(
-    []
-  );
-  const [bankDetail, setBankDetail] = useState<BankDataDetail | undefined>();
+export interface UseMerchantOptions {
+  initialData?: BankActionResponse[];
+  initialDetail?: MerchantDetail;
+  autoLoad?: boolean;
+}
+
+export const useMerchant = (options: UseMerchantOptions = {}) => {
+  const {
+    initialData = merchantActions,
+    initialDetail = defaultMerchantDetail,
+    autoLoad = true,
+  } = options;
+
+  const [merchantData, setMerchantData] = useState<BankActionResponse[]>([]);
+  const [statusFilter, setStatusFilter] = useState<MerchantStatus>("All");
+  const [merchantDetail, setMerchantDetail] = useState<
+    MerchantDetail | undefined
+  >();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const [originalData] = useState<BankActionResponse[]>(initialData);
 
   useEffect(() => {
-    setBankData(bankActions);
-    setBankMerchants(bankMerchantsData);
-    setBankActivities(bankActivitiesData);
-    setBankDetail(bankDataDetail);
-  }, []);
-
-  const filterBank = (status: BankStatus) => {
-    setStatusFilter(status);
-
-    if (status === "All") {
-      setBankData(bankActions);
-      return;
+    if (autoLoad) {
+      setMerchantData(initialData);
+      setMerchantDetail(initialDetail);
     }
+  }, [autoLoad, initialData, initialDetail]);
 
-    const filtered = bankActions.filter(
-      (bank) => bank.status?.toLowerCase() === status.toLowerCase()
-    );
+  const filterMerchants = useCallback(
+    (status: MerchantStatus) => {
+      setStatusFilter(status);
 
-    setBankData(filtered);
-  };
+      if (status === "All") {
+        setMerchantData(originalData);
+        return;
+      }
+
+      const filtered = originalData.filter(
+        (merchant) => merchant.status?.toLowerCase() === status.toLowerCase(),
+      );
+
+      setMerchantData(filtered);
+    },
+    [originalData],
+  );
+
+  const filterMerchantsByCategory = useCallback(
+    (category: string) => {
+      if (!category || category === "All") {
+        setMerchantData(originalData);
+        return;
+      }
+
+      const filtered = originalData.filter(
+        (merchant) =>
+          merchant.category?.toLowerCase() === category.toLowerCase(),
+      );
+
+      setMerchantData(filtered);
+    },
+    [originalData],
+  );
+
+  const searchMerchants = useCallback(
+    (searchTerm: string) => {
+      if (!searchTerm) {
+        setMerchantData(originalData);
+        return;
+      }
+
+      const filtered = originalData.filter(
+        (merchant) =>
+          merchant.merchantName
+            ?.toLowerCase()
+            .includes(searchTerm.toLowerCase()) ||
+          merchant.merchantId?.toLowerCase().includes(searchTerm.toLowerCase()),
+      );
+
+      setMerchantData(filtered);
+    },
+    [originalData],
+  );
+
+  const refreshMerchants = useCallback(() => {
+    setIsLoading(true);
+    // Simulate API call
+    setTimeout(() => {
+      setMerchantData(originalData);
+      setIsLoading(false);
+    }, 500);
+  }, [originalData]);
 
   useEffect(() => {
-    filterBank(statusFilter);
-    console.log(statusFilter, "use bank hook ===");
-  }, [statusFilter]);
+    filterMerchants(statusFilter);
+  }, [statusFilter, filterMerchants]);
 
   return {
-    bankData,
-    bankDetail,
-    bankMerchants,
-    bankActivities,
+    merchantData,
+    merchantDetail,
+    statusFilter,
+    isLoading,
     setStatusFilter,
+    filterMerchants,
+    filterMerchantsByCategory,
+    searchMerchants,
+    refreshMerchants,
   };
 };

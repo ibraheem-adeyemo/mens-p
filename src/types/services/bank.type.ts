@@ -1,6 +1,11 @@
 export type BankActionResponse = {
   id: number | string;
   bankName?: string;
+  merchantName?: string;
+  merchantId?: string;
+  category?: string;
+  linkedBanks?: string[];
+  lastLogin?: string;
   code?: string;
   apiStatus?: string;
   merchants?: number;

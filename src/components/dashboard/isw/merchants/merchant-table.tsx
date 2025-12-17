@@ -7,12 +7,12 @@ import StatusPill from "@/components/ui/table/status-pill";
 import { BankActionResponse } from "@/types/services/bank.type";
 import OptionsDropdown from "@/components/ui/dropdown/options-dropdown";
 import ConfirmationModal from "@/components/ui/modals/confirmation-modal";
-import AddBankForm from "@/components/forms/forms/add-bank-form";
 import { useConfirmationDialog } from "@/components/hooks/useConfirmationDialog";
 import { useRouter } from "next/navigation";
 import { Routes } from "@/constants/routes";
-import SuspendBankForm from "@/components/forms/forms/suspend-bank-form";
+import SuspendMerchantForm from "@/components/forms/forms/suspend-merchant-form";
 import { useAlert } from "@/components/hooks/useAlert";
+import MerchantDetails, { BankPill } from "./merchant-detail";
 
 const MerchantTable = ({
   data,
@@ -24,6 +24,9 @@ const MerchantTable = ({
   resetTable: () => void;
 }) => {
   const [openSuspendBankModal, setOpenSuspendBankModal] = useState(false);
+  const [openMerchantDetailModal, setOpenMerchantDetailModal] = useState(false);
+  const [selectedMerchant, setSelectedMerchant] =
+    useState<BankActionResponse | null>(null);
 
   const [dialogueFormCanBeSubmitted, setDialogueFormCanBeSubmitted] =
     useState<boolean>(false);
@@ -41,9 +44,28 @@ const MerchantTable = ({
 
   useEffect(() => {
     showSuccess(
-      "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now."
+      "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now.",
     );
   }, []);
+
+  // Convert BankActionResponse to MerchantDetail format
+  const convertToMerchantDetail = (merchant: BankActionResponse) => {
+    return {
+      name: merchant.merchantName || "N/A",
+      category: merchant.category || "N/A",
+      email: merchant.email || "N/A",
+      merchantId: merchant.merchantId || "N/A",
+      rcTin: merchant.code || "RC-" + merchant.id,
+      status: merchant.status || "N/A",
+      linkedBanks: merchant.linkedBanks || [],
+    };
+  };
+
+  const handleViewDetails = (merchant: BankActionResponse) => {
+    setSelectedMerchant(merchant);
+    setOpenMerchantDetailModal(true);
+    setOpenBankId(null);
+  };
 
   const columns: ColumnDef<BankActionResponse>[] = [
     {
@@ -61,6 +83,15 @@ const MerchantTable = ({
     {
       accessorKey: "linkedBanks",
       header: "Linked Banks",
+      cell: ({ row }) => {
+        const linkBank = row.original.linkedBanks ?? [];
+        return (
+          <div className="flex gap-[1rem]">
+            <BankPill label={`${linkBank.reverse()[0]}`} />{" "}
+            <BankPill label={`+${linkBank.length}`} />
+          </div>
+        );
+      },
     },
     {
       accessorKey: "lastLogin",
@@ -78,9 +109,9 @@ const MerchantTable = ({
     {
       id: "actions",
       header: "Actions",
-      cell: (row) => {
-        const id = row.row.original.id;
-        const bankId = `${row.row.index + 1}`;
+      cell: ({ row }) => {
+        const id = row.original.id;
+        const bankId = `${row.index + 1}`;
         const isOpen = openBankId === id;
         return (
           <OptionsDropdown
@@ -89,13 +120,22 @@ const MerchantTable = ({
             items={[
               {
                 label: "View details",
+                onClick: () => handleViewDetails(row.original),
+              },
+              {
+                label: "View request",
                 onClick: () => router.push(`${Routes.banks}/${id}`),
               },
               {
-                label: "Suspend Bank",
+                label: "Merge merchant details",
+                onClick: () => router.push(`${Routes.banks}/${id}`),
+              },
+              {
+                label: "Suspend Merchant",
                 onClick: () => {
+                  setSelectedMerchant(row.original);
                   setOpenSuspendBankModal(true);
-                  console.log("suspend bank");
+                  setOpenBankId(null);
                 },
               },
             ]}
@@ -107,29 +147,52 @@ const MerchantTable = ({
 
   return (
     <>
+      {/* Merchant Details Modal */}
       <ConfirmationModal
-        title="Add Bank"
-        message={<AddBankForm setDialogueFormStatus={setDialogueFormStatus} />}
-        open={open}
-        confirmText="Add Bank"
-        confirmButtondisabled={!dialogueFormCanBeSubmitted}
-        handleClose={() => setOpen(false)}
-        onConfirm={() => console.log("confirmed")}
-      />
-      <ConfirmationModal
-        title="Suspend Bank"
+        title="Merchant Details"
         message={
-          <SuspendBankForm
-            bank={data[0]}
-            onSubmit={() => console.log("Hi")}
+          selectedMerchant ? (
+            <MerchantDetails
+              merchant={convertToMerchantDetail(selectedMerchant)}
+            />
+          ) : (
+            <div>No merchant selected</div>
+          )
+        }
+        open={openMerchantDetailModal}
+        confirmText="Close"
+        handleClose={() => {
+          setOpenMerchantDetailModal(false);
+          setSelectedMerchant(null);
+        }}
+        onConfirm={() => {
+          setOpenMerchantDetailModal(false);
+          setSelectedMerchant(null);
+        }}
+        hasAcancelBtn={false}
+      />
+
+      {/* Suspend Merchant Modal */}
+      <ConfirmationModal
+        title="Suspend Merchant"
+        message={
+          <SuspendMerchantForm
+            merchant={selectedMerchant || data[0]}
+            onSubmit={(data) => console.log("Suspend merchant", data)}
             setDialogueFormStatus={setDialogueFormStatus}
           />
         }
         open={openSuspendBankModal}
-        // confirmText="Add Bank"
         confirmButtondisabled={!dialogueFormCanBeSubmitted}
-        handleClose={() => setOpenSuspendBankModal(false)}
-        onConfirm={() => console.log("confirmed")}
+        handleClose={() => {
+          setOpenSuspendBankModal(false);
+          setSelectedMerchant(null);
+        }}
+        onConfirm={() => {
+          console.log("Confirmed suspend");
+          setOpenSuspendBankModal(false);
+          setSelectedMerchant(null);
+        }}
         confirmButtonClassName="bg-primary-red-400"
         confirmText="Yes, Proceed"
         cancelButtonClassName="bg-transparent text-primary-blue-200"
@@ -140,13 +203,8 @@ const MerchantTable = ({
         refreshFunc={resetTable}
         data={data ?? []}
         resultCount={data.length ?? 0}
-        title="All Banks"
+        title="Merchants"
         subTitle="Find and manage users across all schemes or banks globally"
-        showButton
-        buttonClassName="text-button-primary-label-all flex !h-fit items-center gap-2 !w-fit !py-2 font-semibold"
-        buttonIconClassName="text-button-primary-label-all"
-        buttonText="Add Bank"
-        buttonClick={() => setOpen(true)}
         showTableTitle
       />
     </>
