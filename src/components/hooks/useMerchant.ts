@@ -2,14 +2,17 @@ import { useState, useEffect, useCallback } from "react";
 import {
   merchantActions,
   merchantDetail as defaultMerchantDetail,
+  mockRequests,
 } from "@/constants/mocks/mocks";
 import { BankActionResponse, MerchantDetail } from "@/types/services/bank.type";
+import { Requests } from "@/types/requests";
 
 export type MerchantStatus = "Active" | "Inactive" | "Suspended" | "All";
 
 export interface UseMerchantOptions {
   initialData?: BankActionResponse[];
   initialDetail?: MerchantDetail;
+  initialrequestDetails?: Requests[];
   autoLoad?: boolean;
 }
 
@@ -17,10 +20,13 @@ export const useMerchant = (options: UseMerchantOptions = {}) => {
   const {
     initialData = merchantActions,
     initialDetail = defaultMerchantDetail,
+    initialrequestDetails = mockRequests,
     autoLoad = true,
   } = options;
 
   const [merchantData, setMerchantData] = useState<BankActionResponse[]>([]);
+  const [merchantRequestData, setMerchantRequestData] =
+    useState<Requests[]>(mockRequests);
   const [statusFilter, setStatusFilter] = useState<MerchantStatus>("All");
   const [merchantDetail, setMerchantDetail] = useState<
     MerchantDetail | undefined
@@ -32,6 +38,7 @@ export const useMerchant = (options: UseMerchantOptions = {}) => {
   useEffect(() => {
     if (autoLoad) {
       setMerchantData(initialData);
+      setMerchantRequestData(initialrequestDetails);
       setMerchantDetail(initialDetail);
     }
   }, [autoLoad, initialData, initialDetail]);
@@ -46,12 +53,12 @@ export const useMerchant = (options: UseMerchantOptions = {}) => {
       }
 
       const filtered = originalData.filter(
-        (merchant) => merchant.status?.toLowerCase() === status.toLowerCase(),
+        (merchant) => merchant.status?.toLowerCase() === status.toLowerCase()
       );
 
       setMerchantData(filtered);
     },
-    [originalData],
+    [originalData]
   );
 
   const filterMerchantsByCategory = useCallback(
@@ -63,12 +70,12 @@ export const useMerchant = (options: UseMerchantOptions = {}) => {
 
       const filtered = originalData.filter(
         (merchant) =>
-          merchant.category?.toLowerCase() === category.toLowerCase(),
+          merchant.category?.toLowerCase() === category.toLowerCase()
       );
 
       setMerchantData(filtered);
     },
-    [originalData],
+    [originalData]
   );
 
   const searchMerchants = useCallback(
@@ -83,12 +90,12 @@ export const useMerchant = (options: UseMerchantOptions = {}) => {
           merchant.merchantName
             ?.toLowerCase()
             .includes(searchTerm.toLowerCase()) ||
-          merchant.merchantId?.toLowerCase().includes(searchTerm.toLowerCase()),
+          merchant.merchantId?.toLowerCase().includes(searchTerm.toLowerCase())
       );
 
       setMerchantData(filtered);
     },
-    [originalData],
+    [originalData]
   );
 
   const refreshMerchants = useCallback(() => {
@@ -105,6 +112,7 @@ export const useMerchant = (options: UseMerchantOptions = {}) => {
   }, [statusFilter, filterMerchants]);
 
   return {
+    merchantRequestData,
     merchantData,
     merchantDetail,
     statusFilter,

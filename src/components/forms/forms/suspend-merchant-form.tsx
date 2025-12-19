@@ -5,7 +5,8 @@ import * as Yup from "yup";
 import { useEffect } from "react";
 import { BankActionResponse } from "@/types/services/bank.type";
 import StatusPill from "@/components/ui/table/status-pill";
-import { CustomSelect } from "@/components/ui/select/custom-select";
+import SelectField from "@/components/ui/select/select-field";
+import { OptionProp } from "@/types/components";
 
 const validationSchema = Yup.object({
   bank: Yup.string().required("Please select a bank"),
@@ -27,7 +28,11 @@ export default function SuspendMerchantForm({
 }: {
   merchant?: BankActionResponse;
   setDialogueFormStatus: (status: boolean) => void;
-  onSubmit: (data: { bank: string; reason: string; merchantId: string | number }) => void;
+  onSubmit: (data: {
+    bank: string;
+    reason: string;
+    merchantId: string | number;
+  }) => void;
 }) {
   if (!merchant) return null;
 
@@ -70,21 +75,19 @@ export default function SuspendMerchantForm({
           <Form className="space-y-6">
             {/* INFO TEXT */}
             <p className="text-sm text-text-secondary">
-              Please select the bank and reason you are suspending this merchant.
+              Please select the bank and reason you are suspending this
+              merchant.
             </p>
 
             {/* BANK SELECTION */}
             <div className="space-y-2">
-              <label className="text-sm font-medium text-text-primary">
-                Bank <span className="text-primary-red-400">*</span>
-              </label>
-              <CustomSelect
-                value={values.bank}
+              <SelectField
+                value={values as unknown as OptionProp}
                 onChange={(value) => setFieldValue("bank", value)}
                 options={bankOptions}
                 placeholder="Select bank"
-                triggerClassName="w-full h-12 !bg-input-fill-enabled !border-0 !ring-0 rounded-lg px-4 text-sm text-text-primary"
-                contentClassName="w-full"
+                className="w-full h-12 !bg-input-fill-enabled !border-0 !ring-0 rounded-lg px-4 text-sm text-text-primary"
+                id={"select-bank"}
               />
               {touched.bank && errors.bank && (
                 <p className="text-xs text-primary-red-400">{errors.bank}</p>
@@ -93,16 +96,14 @@ export default function SuspendMerchantForm({
 
             {/* REASON FOR SUSPENSION */}
             <div className="space-y-2">
-              <label className="text-sm font-medium text-text-primary">
-                Reason for Suspension <span className="text-primary-red-400">*</span>
-              </label>
-              <CustomSelect
-                value={values.reason}
+              <SelectField
+                label="Reason for Suspension"
+                value={values as unknown as OptionProp}
                 onChange={(value) => setFieldValue("reason", value)}
                 options={suspensionReasons}
                 placeholder="Select reason"
-                triggerClassName="w-full h-12 !bg-input-fill-enabled !border-0 !ring-0 rounded-lg px-4 text-sm text-text-primary"
-                contentClassName="w-full"
+                className="w-full h-12 !bg-input-fill-enabled !border-0 !ring-0 rounded-lg px-4 text-sm text-text-primary"
+                id={"reason-for-suspension"}
               />
               {touched.reason && errors.reason && (
                 <p className="text-xs text-primary-red-400">{errors.reason}</p>

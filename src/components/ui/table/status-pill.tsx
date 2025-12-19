@@ -31,6 +31,7 @@ const STATUS_MAP: Record<string, Variant> = {
   enabled: "success",
   resolved: "success",
   approved: "success",
+  paid: "success",
 
   unsuccessful: "error",
   rejected: "error",

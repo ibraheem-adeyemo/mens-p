@@ -22,7 +22,7 @@ export const useAuth = (options?: UseAuthOptions) => {
   const dispatch = useAppDispatch();
 
   const { user, isAuthenticated, isLoading } = useAppSelector(
-    (state) => state.auth,
+    (state) => state.auth
   );
 
   /* ------------------ 1. Rehydrate Redux (UX only) ------------------ */

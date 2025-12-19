@@ -44,7 +44,7 @@ const MerchantTable = ({
 
   useEffect(() => {
     showSuccess(
-      "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now.",
+      "Successfully merged 'Elite Corp' and 'Apex Solutions' merchant accounts. Review details now."
     );
   }, []);
 
@@ -124,11 +124,7 @@ const MerchantTable = ({
               },
               {
                 label: "View request",
-                onClick: () => router.push(`${Routes.banks}/${id}`),
-              },
-              {
-                label: "Merge merchant details",
-                onClick: () => router.push(`${Routes.banks}/${id}`),
+                onClick: () => router.push(`${Routes.iswMerchants}/${id}`),
               },
               {
                 label: "Suspend Merchant",
@@ -174,13 +170,21 @@ const MerchantTable = ({
 
       {/* Suspend Merchant Modal */}
       <ConfirmationModal
-        title="Suspend Merchant"
+        title={
+          selectedMerchant?.status == "Active"
+            ? "Suspend Merchant?"
+            : "Reactivate Merchant?"
+        }
         message={
-          <SuspendMerchantForm
-            merchant={selectedMerchant || data[0]}
-            onSubmit={(data) => console.log("Suspend merchant", data)}
-            setDialogueFormStatus={setDialogueFormStatus}
-          />
+          selectedMerchant?.status == "Active" ? (
+            <SuspendMerchantForm
+              merchant={selectedMerchant || data[0]}
+              onSubmit={(data) => console.log("Suspend merchant", data)}
+              setDialogueFormStatus={setDialogueFormStatus}
+            />
+          ) : (
+            <>Activate merchant form</>
+          )
         }
         open={openSuspendBankModal}
         confirmButtondisabled={!dialogueFormCanBeSubmitted}

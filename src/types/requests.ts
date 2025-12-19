@@ -8,6 +8,11 @@ export interface Requests {
   approvedAt?: string | null;
   rejectionReason?: string | null;
   action?: string;
+
+  customer?: string;
+  amount?: string | number;
+  subscriptionInvoice: string;
+  date: string;
 }
 
 export interface ApiResponse {
