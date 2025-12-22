@@ -13,6 +13,7 @@ import { Routes } from "@/constants/routes";
 import SuspendMerchantForm from "@/components/forms/forms/suspend-merchant-form";
 import { useAlert } from "@/components/hooks/useAlert";
 import MerchantDetails, { BankPill } from "./merchant-detail";
+import ReactivateMerchantForm from "@/components/forms/forms/reactivate-merchant-form";
 
 const MerchantTable = ({
   data,
@@ -119,16 +120,16 @@ const MerchantTable = ({
             toggleOpen={() => setOpenBankId(isOpen ? null : id)}
             items={[
               {
-                label: "View details",
+                label: "View Details",
                 onClick: () => handleViewDetails(row.original),
               },
               {
-                label: "View request",
+                label: "View Request",
                 onClick: () => router.push(`${Routes.iswMerchants}/${id}`),
               },
               {
                 label: (
-                  <p className="text-red-200">
+                  <p className="text-primary-red-400">
                     {row.original?.status == "Active"
                       ? "Suspend Merchant"
                       : "Activate Merchant"}
@@ -189,7 +190,11 @@ const MerchantTable = ({
               setDialogueFormStatus={setDialogueFormStatus}
             />
           ) : (
-            <>Activate merchant form</>
+            <ReactivateMerchantForm
+              merchant={selectedMerchant || data[0]}
+              setDialogueFormStatus={setDialogueFormStatus}
+              onSubmit={(data) => console.log("Suspend merchant", data)}
+            />
           )
         }
         open={openSuspendBankModal}
@@ -203,8 +208,16 @@ const MerchantTable = ({
           setOpenSuspendBankModal(false);
           setSelectedMerchant(null);
         }}
-        confirmButtonClassName="bg-primary-red-400"
-        confirmText="Yes, Proceed"
+        confirmButtonClassName={
+          selectedMerchant?.status == "Active"
+            ? "bg-primary-red-400"
+            : "bg-active-blue-400"
+        }
+        confirmText={
+          selectedMerchant?.status == "Active"
+            ? "Yes, Proceed"
+            : "Reactivate Account"
+        }
         cancelButtonClassName="bg-transparent text-primary-blue-200"
       />
       <DataTable
