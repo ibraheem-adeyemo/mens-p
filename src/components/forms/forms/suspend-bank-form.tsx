@@ -68,11 +68,8 @@ export default function SuspendBankForm({
 
             {/* REASON FIELD */}
             <div className="space-y-2">
-              <label className="text-sm font-medium text-text-primary">
-                Enter Reason
-              </label>
-
               <CustomTextArea
+                label="Enter Reason"
                 rows={6}
                 className="w-full rounded-lg bg-input-fill-enabled p-4 text-sm outline-none"
                 placeholder="Please add details..."

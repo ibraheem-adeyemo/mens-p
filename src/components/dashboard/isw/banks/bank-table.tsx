@@ -98,7 +98,7 @@ const BankTable = ({
             items={[
               {
                 label: "View details",
-                onClick: () => router.push(`${Routes.banks}/${id}`),
+                onClick: () => router.push(`${Routes.iswBanks}/${id}`),
               },
               {
                 label: "Suspend Bank",

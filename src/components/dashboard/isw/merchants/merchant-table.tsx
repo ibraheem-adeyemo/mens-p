@@ -127,7 +127,13 @@ const MerchantTable = ({
                 onClick: () => router.push(`${Routes.iswMerchants}/${id}`),
               },
               {
-                label: "Suspend Merchant",
+                label: (
+                  <p className="text-red-200">
+                    {row.original?.status == "Active"
+                      ? "Suspend Merchant"
+                      : "Activate Merchant"}
+                  </p>
+                ),
                 onClick: () => {
                   setSelectedMerchant(row.original);
                   setOpenSuspendBankModal(true);
