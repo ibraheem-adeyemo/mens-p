@@ -22,7 +22,7 @@ interface AuthState {
 }
 
 const initialState: AuthState = {
-  user: getMockUserByRole(UserRole.MERCHANT_ADMIN), //null, //
+  user: getMockUserByRole(UserRole.SUPER_ADMIN), //null, //
   token: mockAuthTokens.bankAdmin, //null, //
   isAuthenticated: true,
   isLoading: false,
