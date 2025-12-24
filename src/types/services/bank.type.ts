@@ -15,12 +15,14 @@ export type BankActionResponse = {
 };
 
 export type BankDataDetail = {
+  id?: string | number;
   logo: string;
   name: string;
   email: string;
   status: string;
   bankCode: string;
   apiStatus: string;
+  totalMerchants?: number;
   activeMerchants: number;
   growth: string;
 };
@@ -44,11 +46,14 @@ export type BankActivityResponse = {
 type StatusType = "Active" | "Inactive" | "Suspended" | string;
 
 export type MerchantDetail = {
+  id?: string | number;
   name: string;
   category: string;
-  email: string;
+  email?: string;
   merchantId: string;
-  rcTin: string;
+  rcTin?: string;
   status: StatusType;
   linkedBanks: string[];
+  registrationDate?: string;
+  lastLogin?: string;
 };
