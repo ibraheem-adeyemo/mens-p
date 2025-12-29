@@ -39,7 +39,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <div className="relative w-full flex-1 pl-6 py-6 lg:py-6">
           <div className="relative w-full h-full rounded-2xl overflow-hidden">
             <Image
-              src="/images/auth-bg.svg"
+              src="/images/auth-bg.png"
               alt="login display"
               fill
               className="object-cover"
