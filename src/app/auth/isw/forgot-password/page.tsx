@@ -6,7 +6,14 @@ import { constants } from "@/constants/constants";
 import React, { useState } from "react";
 
 const page = () => {
-  const [renderComponent, setRenderComponent] = useState(constants.SENT_EMAIL);
+  const [renderComponent, setRenderComponent] = useState(
+    constants.FORGOT_PASSWORD
+  );
+
+  const handleForgotPassword = (value: Record<string, unknown>) => {
+    console.log(value);
+    setRenderComponent(constants.SENT_EMAIL);
+  };
 
   const ForgotPswd = () => (
     <div>
@@ -16,7 +23,7 @@ const page = () => {
         </h4>
         <p>A reset link will be sent to your registered email address.</p>
       </div>
-      <ForgotPasswordForm />
+      <ForgotPasswordForm handleSubmit={handleForgotPassword} />
     </div>
   );
 

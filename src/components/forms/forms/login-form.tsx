@@ -7,9 +7,27 @@ import { LOGIN_SCHEMA } from "@/constants/schema";
 import CheckBox from "../custom-checkbox";
 import Link from "next/link";
 import { EyeClosed, EyeOpend } from "@/assets/icons/authIcons";
-import { urls } from "@/constants/constants";
+import { Routes } from "@/constants/routes";
 
-export const LoginForm = () => {
+type UserType = "isw" | "bank" | "merchant";
+
+interface LoginFormProps {
+  userType?: UserType;
+}
+
+export const LoginForm = ({ userType = "isw" }: LoginFormProps) => {
+  const getForgotPasswordRoute = () => {
+    switch (userType) {
+      case "isw":
+        return Routes.iswForgotPassword;
+      case "bank":
+        return Routes.bankForgotPassword;
+      case "merchant":
+        return Routes.merchantForgotPassword;
+      default:
+        return Routes.iswForgotPassword;
+    }
+  };
   const [textType, setTextType] = useState<"password" | "text">("password");
   const {
     initialLoginValue,
@@ -96,7 +114,7 @@ export const LoginForm = () => {
                   }}
                 />
                 <Link
-                  href={urls.forgetPasswordPage}
+                  href={getForgotPasswordRoute()}
                   className="text-button-primary-fill-active font-bold"
                 >
                   Fogot Password?

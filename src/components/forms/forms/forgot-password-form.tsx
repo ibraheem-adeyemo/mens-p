@@ -6,13 +6,14 @@ import TextField from "@/components/forms/text-field";
 import Button from "@/components/forms/custom-button";
 import { FORGOT_PASSWORD_SCHEMA } from "@/constants/schema";
 
-export const ForgotPasswordForm = () => {
-  const initialValues = { email: "" };
+interface ForgotPasswordFormProps {
+  handleSubmit: (values: Record<string, unknown>) => void;
+}
 
-  const handleSubmit = (values: Record<string, unknown>) => {
-    console.log("Send reset link to:", values.email);
-    // TODO: call API
-  };
+export const ForgotPasswordForm = ({
+  handleSubmit,
+}: ForgotPasswordFormProps) => {
+  const initialValues = { email: "" };
 
   return (
     <div className="w-full">

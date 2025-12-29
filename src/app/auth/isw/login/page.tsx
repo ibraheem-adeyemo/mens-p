@@ -11,7 +11,7 @@ export default function LoginPage() {
         </h4>
         <p>Welcome back! Enter your details to access dashboard </p>
       </div>
-      <LoginForm />
+      <LoginForm userType="isw" />
     </div>
   );
 }
