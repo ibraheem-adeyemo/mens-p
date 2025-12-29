@@ -116,6 +116,8 @@ describe("MerchantDetails Component", () => {
   const mockMerchant: MerchantDetail = {
     id: "1",
     name: "ABC Store",
+    email: "",
+    rcTin: "",
     merchantId: "M001",
     category: "Retail",
     registrationDate: "2024-01-15",

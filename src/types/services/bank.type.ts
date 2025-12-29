@@ -49,9 +49,9 @@ export type MerchantDetail = {
   id?: string | number;
   name: string;
   category: string;
-  email?: string;
+  email: string;
   merchantId: string;
-  rcTin?: string;
+  rcTin: string;
   status: StatusType;
   linkedBanks: string[];
   registrationDate?: string;

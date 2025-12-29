@@ -20,9 +20,7 @@ const PORTAL_TO_LOGIN: Record<string, string> = {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  console.log(pathname, "====midle");
-
-  // 1. Allow public and internal routes
+  // Allow public and internal routes
   if (
     pathname === "/" ||
     pathname.startsWith("/auth") ||
@@ -32,14 +30,14 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. Determine which portal is being accessed
+  // Determine which portal is being accessed
   const portalRoot = getPortalRoot(pathname);
 
-  // 3. Read cookies (Edge-safe)
+  // Read cookies (Edge-safe)
   const token = request.cookies.get("pl_token")?.value;
   const userCookie = request.cookies.get("pl_user")?.value;
 
-  // 4. If not authenticated, redirect to role-specific login based on portal
+  // If not authenticated, redirect to role-specific login based on portal
   if (!token || !userCookie) {
     const loginPath = portalRoot
       ? PORTAL_TO_LOGIN[portalRoot]
@@ -47,7 +45,7 @@ export function middleware(request: NextRequest) {
     return redirect(loginPath, request);
   }
 
-  // 5. Parse user role
+  // Parse user role
   let role: UserRole;
   try {
     const user = JSON.parse(userCookie);
@@ -60,7 +58,7 @@ export function middleware(request: NextRequest) {
     return redirect(loginPath, request);
   }
 
-  // 6. Enforce portal isolation - users can only access their assigned portal
+  // Enforce portal isolation - users can only access their assigned portal
   const allowedRoot = ROLE_ROOT[role];
 
   if (portalRoot && portalRoot !== allowedRoot) {
