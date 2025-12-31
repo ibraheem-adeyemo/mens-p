@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { BackIcon } from "@/assets/icons/dashboardIcons";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
+import { Routes } from "@/constants/routes";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const { theme } = useTheme();
@@ -14,9 +15,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  const hideOn = ["/auth/login", "/auth/reset-password-successful"].includes(
-    pathname
-  );
+  const hideOn = [
+    Routes.merchantLogin,
+    Routes.merchantVerifyOtp,
+    Routes.merchantResetPasswordSuccessful,
+  ].includes(pathname as Routes);
 
   const LoginText = () => {
     return (

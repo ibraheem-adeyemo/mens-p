@@ -30,6 +30,7 @@ export enum Routes {
 
   // Merchant Admin routes
   merchantLogin = "/auth/merchant/login",
+  merchantVerifyOtp = "/auth/merchant/verify-otp",
   merchantForgotPassword = "/auth/merchant/forgot-password",
   merchantResetPassword = "/auth/merchant/reset-password",
   merchantResetPasswordSuccessful = "/auth/merchant/reset-password-successful",
