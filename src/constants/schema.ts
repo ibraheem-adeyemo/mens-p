@@ -35,6 +35,7 @@ export const RESET_PASSWORD_SCHEMA = Yup.object().shape({
 
 export const OTP_SCHEMA = Yup.object().shape({
   otp: Yup.string()
+    .max(6, "OTP must not more than 6 digits")
     .matches(/^\d{6}$/, "Please enter a valid 6-digit code")
     .required("Incorrect PIN. Please try again."),
 });

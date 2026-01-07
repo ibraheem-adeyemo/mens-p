@@ -1,14 +1,15 @@
 "use client";
 
+import { CustomInputProps } from "@/types/components";
 import React, { useRef, useState, KeyboardEvent, ClipboardEvent } from "react";
 
-interface OtpInputProps {
+type OtpInputProps = {
   length?: number;
   value: string;
   onChange: (value: string) => void;
   error?: boolean;
   disabled?: boolean;
-}
+} & CustomInputProps;
 
 const OtpInput = ({
   length = 6,
@@ -16,6 +17,7 @@ const OtpInput = ({
   onChange,
   error = false,
   disabled = false,
+  ...inputProps
 }: OtpInputProps) => {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
@@ -80,8 +82,12 @@ const OtpInput = ({
     inputRefs.current[index]?.select();
   };
 
-  const handleBlur = () => {
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
     setFocusedIndex(null);
+    // Call the parent's onBlur handler if provided (e.g., Formik's handleBlur)
+    if (inputProps.onBlur) {
+      inputProps.onBlur(e);
+    }
   };
 
   return (
@@ -93,8 +99,11 @@ const OtpInput = ({
 
         return (
           <input
+            {...inputProps}
             key={index}
-            ref={(el) => (inputRefs.current[index] = el)}
+            ref={(el) => {
+              inputRefs.current[index] = el;
+            }}
             type="text"
             inputMode="numeric"
             maxLength={1}

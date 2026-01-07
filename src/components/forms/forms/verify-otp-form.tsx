@@ -49,56 +49,73 @@ export const VerifyOtpForm = ({
       <Formik
         initialValues={{ otp: "" }}
         validateOnBlur={true}
-        validateOnChange={false}
+        validateOnChange={true}
         validationSchema={OTP_SCHEMA}
         onSubmit={handleSubmit}
       >
-        {({ values, errors, touched, setFieldValue, handleBlur }) => (
-          <Form>
-            <div className="flex flex-col gap-6 mb-6">
-              <div className="w-full">
-                <InputLabel
-                  htmlFor="otp"
-                  label="OTP"
-                  shouldBold={true}
-                  error={touched.otp && !!errors.otp}
-                  hasRequiredStar={true}
-                  className="mb-2"
-                />
-                <OtpInput
-                  length={6}
-                  value={values.otp}
-                  onChange={(value) => setFieldValue("otp", value)}
-                  error={touched.otp && !!errors.otp}
-                />
-                {touched.otp && errors.otp && (
-                  <div className="mt-2">
-                    <FieldError error={!!errors.otp} message={errors.otp} />
-                  </div>
-                )}
+        {({
+          values,
+          errors,
+          touched,
+          setFieldValue,
+          setFieldTouched,
+          handleBlur,
+        }) => {
+          console.log(errors);
+          return (
+            <Form>
+              <div className="flex flex-col gap-6 mb-6">
+                <div className="w-full">
+                  <InputLabel
+                    htmlFor="otp"
+                    label="OTP"
+                    shouldBold={true}
+                    hasRequiredStar={true}
+                    className="mb-2"
+                  />
+                  <OtpInput
+                    length={6}
+                    value={values.otp}
+                    onChange={(value) => {
+                      setFieldValue("otp", value);
+                      // Mark field as touched when user starts typing
+                      if (!touched.otp) {
+                        setFieldTouched("otp", true, false);
+                      }
+                    }}
+                    name="otp"
+                    onBlur={handleBlur}
+                    error={touched.otp && !!errors.otp}
+                  />
+                  {touched.otp && errors.otp && (
+                    <div className="mt-2">
+                      <FieldError error={!!errors.otp} message={errors.otp} />
+                    </div>
+                  )}
+                </div>
+
+                <div className="text-sm text-text-secondary">
+                  Did not get OTP?{" "}
+                  <button
+                    type="button"
+                    onClick={handleResend}
+                    disabled={isResending}
+                    className="text-button-primary-fill-enabled font-bold hover:underline disabled:opacity-50"
+                  >
+                    {isResending ? "Resending..." : "Resend"}
+                  </button>
+                </div>
               </div>
 
-              <div className="text-sm text-text-secondary">
-                Did not get OTP?{" "}
-                <button
-                  type="button"
-                  onClick={handleResend}
-                  disabled={isResending}
-                  className="text-button-primary-fill-enabled font-bold hover:underline disabled:opacity-50"
-                >
-                  {isResending ? "Resending..." : "Resend"}
-                </button>
-              </div>
-            </div>
-
-            <Button
-              text="Submit"
-              type="submit"
-              className="mt-4"
-              disabled={values.otp.length !== 6}
-            />
-          </Form>
-        )}
+              <Button
+                text="Submit"
+                type="submit"
+                className="mt-4"
+                disabled={values.otp.length !== 6}
+              />
+            </Form>
+          );
+        }}
       </Formik>
     </div>
   );
