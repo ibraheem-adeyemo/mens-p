@@ -11,6 +11,7 @@ export interface Requests {
 
   customer?: string;
   amount?: string | number;
+  recipientBank?: string;
   subscriptionInvoice: string;
   date: string;
 }
