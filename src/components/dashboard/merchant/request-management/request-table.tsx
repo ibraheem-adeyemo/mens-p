@@ -75,6 +75,18 @@ const RequestManagementTable = ({
               onViewDetails?.(request);
             },
           },
+          {
+            label: "Resend Notification",
+            onClick: () => {
+              onViewDetails?.(request);
+            },
+          },
+          {
+            label: "Cancel Request",
+            onClick: () => {
+              onViewDetails?.(request);
+            },
+          },
         ];
 
         return (
@@ -99,6 +111,8 @@ const RequestManagementTable = ({
       subTitle="Find and manage users across all schemes or banks globally"
       showTableTitle
       buttonText="Create Request"
+      bulkButtonText="Bulk Requests"
+      showBulkButton
       showButton
       buttonClick={() => {
         // TODO: Implement create request functionality

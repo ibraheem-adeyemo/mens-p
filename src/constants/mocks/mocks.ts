@@ -988,7 +988,7 @@ export const mockRequests: Requests[] = [
     status: "Paid",
   },
   {
-    requestId: "DS-1235",
+    requestId: "DS-1236",
     customer: "Ada Lovelace",
     amount: 1000,
     recipientBank: "Zenith Bank",
@@ -997,7 +997,7 @@ export const mockRequests: Requests[] = [
     status: "Declined",
   },
   {
-    requestId: "MT-1235",
+    requestId: "MT-1237",
     customer: "Grace Hopper",
     amount: 1000,
     recipientBank: "Guaranty Trust Bank",
@@ -1006,7 +1006,7 @@ export const mockRequests: Requests[] = [
     status: "Declined",
   },
   {
-    requestId: "SR-1235",
+    requestId: "SR-1238",
     customer: "Alan Turing",
     amount: 1000,
     recipientBank: "United Bank for Africa",
@@ -1015,7 +1015,7 @@ export const mockRequests: Requests[] = [
     status: "Pending",
   },
   {
-    requestId: "SR-1235",
+    requestId: "SR-1239",
     customer: "Edsger Dijkstra",
     amount: 1000,
     recipientBank: "First Bank",
@@ -1024,7 +1024,7 @@ export const mockRequests: Requests[] = [
     status: "Paid",
   },
   {
-    requestId: "SR-1235",
+    requestId: "SR-1240",
     customer: "Charles Babbage",
     amount: 1000,
     recipientBank: "Polaris Bank",
@@ -1033,7 +1033,7 @@ export const mockRequests: Requests[] = [
     status: "Paid",
   },
   {
-    requestId: "DS-1235",
+    requestId: "DS-1241",
     customer: "Dennis Ritchie",
     amount: 1000,
     recipientBank: "Union Bank",
@@ -1042,7 +1042,7 @@ export const mockRequests: Requests[] = [
     status: "Pending",
   },
   {
-    requestId: "DS-1235",
+    requestId: "DS-1242",
     customer: "Ken Thompson",
     amount: 1000,
     recipientBank: "Stanbic IBTC Bank",
@@ -1051,7 +1051,7 @@ export const mockRequests: Requests[] = [
     status: "Pending",
   },
   {
-    requestId: "DS-1235",
+    requestId: "DS-1243",
     customer: "Claude Shannon",
     amount: 12044,
     recipientBank: "Fidelity Bank",
@@ -1060,7 +1060,7 @@ export const mockRequests: Requests[] = [
     status: "Pending",
   },
   {
-    requestId: "DS-1235",
+    requestId: "DS-1244",
     customer: "John Backus",
     amount: 1000,
     recipientBank: "Wema Bank",

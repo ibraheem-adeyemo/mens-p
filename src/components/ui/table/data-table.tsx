@@ -23,7 +23,10 @@ interface DataTableProps<T> {
   title?: string;
   subTitle?: string;
   tableStyles?: string;
+  bulkButtonText?: string;
   buttonText?: string;
+  bulkButtonClick?: () => void;
+  showBulkButton?: boolean;
   showButton?: boolean;
   showTableTitle?: boolean;
   buttonClick?: () => void;
@@ -42,8 +45,11 @@ function DataTable<T>({
   title,
   subTitle,
   showButton,
+  showBulkButton = false,
   showTableTitle,
   buttonText,
+  bulkButtonText,
+  bulkButtonClick,
   buttonClick,
   showDownload,
   downloadText,
@@ -142,6 +148,13 @@ function DataTable<T>({
                 />
               )}
 
+              {showBulkButton && (
+                <Button
+                  text={bulkButtonText}
+                  className="border-button-primary-fill-enabled !text-button-primary-fill-enabled !h-fit max-w-[10rem] min-w-fit px-8 !py-2 font-semibold border bg-transparent"
+                  onClick={bulkButtonClick}
+                />
+              )}
               {showButton && (
                 <Button
                   text={buttonText}
