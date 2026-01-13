@@ -38,7 +38,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
   key: "root",
   storage: storage,
-  whitelist: ["dummy"],
+  whitelist: ["auth"], // Persist auth state to maintain login across refreshes
 };
 
 const persistReducers = persistReducer(persistConfig, rootReducer);

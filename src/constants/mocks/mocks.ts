@@ -785,7 +785,7 @@ export const mockBankAdmin: User = {
 export const mockMerchantAdmin: User = {
   id: "USR-MER-001",
   email: "admin@dstvnigeria.com",
-  name: "Abubakar Ibrahim",
+  name: "DSTV Nigeria",
   role: UserRole.MERCHANT_ADMIN,
   merchantId: "MER-1001",
   permissions: [
@@ -797,7 +797,7 @@ export const mockMerchantAdmin: User = {
     "view_reports",
     "manage_profile",
   ],
-  avatar: "/images/avatars/merchant-admin-avatar.jpg",
+  avatar: "/images/avatars/dstvavatar.png",
 };
 
 // Additional mock users for different scenarios
@@ -831,7 +831,7 @@ export const mockUsers: User[] = [
       "create_dispute",
       "view_reports",
     ],
-    avatar: "/images/avatars/merchant-admin-2.jpg",
+    avatar: "/images/avatars/dstvavatar.png",
   },
 ];
 

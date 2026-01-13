@@ -6,6 +6,7 @@ import { Menu } from "lucide-react";
 import NotificationDropdown from "@/components/ui/dropdown/NotificationDropdown";
 import UserAvatar from "@/components/ui/user-avarter/user-avatar";
 import ThemeToggle from "@/components/ui/theme-toggle";
+import PageTitle from "@/components/ui/page-title";
 
 const Header = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
   return (
@@ -35,9 +36,9 @@ const Header = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
           </div>
         </div>
 
-        {/* Middle section */}
+        {/* Middle section - Dynamic Page Title */}
         <div className="hidden w-[max(40rem,60%)] md:flex">
-          <div className="w-[200px]">Page</div>
+          <PageTitle />
         </div>
 
         {/* Right section */}

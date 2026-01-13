@@ -12,6 +12,7 @@ export default function AvatarImage({
   size = 40,
   alt = "User Avatar",
 }: AvatarImageProps) {
+  console.log(src, "AvatarImageProps ====");
   return (
     <Image
       src={src}
